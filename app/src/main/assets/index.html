@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wallpaper DXD — 4K & AMOLED Wallpapers</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #080a12;
+      --bg-app: #0c0f1d;
+      --bg-card: #14182b;
+      --bg-elevated: #1b213a;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --accent-violet: #6344f5;
+      --accent-violet-glow: #7c3aed;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-void);
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Phone Simulator Frame */
+    .mode-mobile-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 32px;
+      min-height: calc(100vh - 56px);
+      background: radial-gradient(circle at 50% 0%, rgba(99, 68, 245, 0.14), transparent 60%), #06080f;
+    }
+    .phone-bezel {
+      width: 100%;
+      max-width: 412px;
+      height: 820px;
+      background: #0c0f1d;
+      border-radius: 42px;
+      border: 6px solid #1e253d;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .mode-desktop-wrapper {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      min-height: calc(100vh - 56px);
+      background: #0c0f1d;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+    .phone-status-bar {
+      height: 36px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: #0c0f1d;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 20;
+    }
+    .camera-punch {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #05070e;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .app-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+    .mode-desktop-wrapper .app-scroll-area {
+      padding-bottom: 92px;
+    }
+    .app-bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(12, 15, 29, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 6px 6px;
+      z-index: 30;
+    }
+    .mode-desktop-wrapper .app-bottom-nav {
+      position: fixed;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-violet {
+      background: linear-gradient(135deg, #6344f5 0%, #7c3aed 100%);
+      box-shadow: 0 6px 20px rgba(99, 68, 245, 0.35);
+    }
+    .btn-violet:hover { filter: brightness(1.08); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:hover { filter: brightness(1.08); }
+    .wallpaper-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wallpaper-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 58, 237, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .preset-btn.active {
+      background: rgba(99, 68, 245, 0.22);
+      border-color: #7c3aed;
+      color: #ffffff;
+    }
+    .split-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8);
+      pointer-events: none;
+    }
+    .split-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #6344f5;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+    input[type="range"] {
+      accent-color: #7c3aed;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.22s ease-out; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Presentation Control Bar (Matches Reference Screenshot) -->
+  <header class="sticky top-0 z-50 h-14 bg-[#0b0e19]/95 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0"></span>
+      <span class="text-xs sm:text-sm font-semibold text-slate-200 truncate">Wallpaper DXD</span>
+      <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-400 border border-slate-700/60">Android Material 3</span>
+    </div>
+
+    <div class="flex items-center gap-1.5 bg-[#121629] p-1 rounded-xl border border-slate-800">
+      <button id="btnModeMobile" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-[#6344f5] text-white shadow">
+        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Mobile Simulator</span>
+        <span class="sm:hidden">Mobile</span>
+      </button>
+      <button id="btnModeDesktop" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+        <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Desktop Mode</span>
+        <span class="sm:hidden">Desktop</span>
+      </button>
+    </div>
+
+    <div id="topUserBadge" class="hidden items-center gap-2">
+      <span id="topUserName" class="hidden md:inline text-xs text-slate-300 font-medium"></span>
+      <button id="btnTopLogout" type="button" title="Sign Out" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 text-xs font-medium border border-slate-700/70 transition-colors flex items-center gap-1">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Shell Wrapper -->
+  <div id="shellWrapper" class="mode-mobile-wrapper">
+    <div id="appFrame" class="phone-bezel">
+
+      <!-- Android Status Bar (Visible in Mobile Simulator Mode) -->
+      <div id="androidStatusBar" class="phone-status-bar">
+        <span id="statusClock">12:00</span>
+        <div class="camera-punch"></div>
+        <div class="flex items-center gap-1.5 text-slate-200">
+          <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <span class="text-[11px] font-semibold text-emerald-400">94%</span>
+        </div>
+      </div>
+
+      <!-- ==================== LOGIN / SIGNUP SCREEN ==================== -->
+      <div id="authScreen" class="flex-1 overflow-y-auto px-6 py-8 flex flex-col justify-center bg-[#0c0f1d]">
+        <div class="w-full max-w-sm mx-auto animate-in">
+          <!-- Brand Logo -->
+          <div class="flex flex-col items-center text-center mb-7">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#6344f5] via-[#7c3aed] to-[#a855f7] p-[2px] shadow-[0_0_28px_rgba(124,58,237,0.45)] mb-4">
+              <div class="w-full h-full rounded-[14px] bg-[#0e1224] flex items-center justify-center">
+                <i data-lucide="image" class="w-8 h-8 text-violet-400"></i>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-2xl font-extrabold tracking-tight text-white">Wallpaper<span class="text-violet-400">DXD</span></h1>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-500/40">4K</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">30+ Ultra HD & AMOLED Wallpapers • Built for Android</p>
+          </div>
+
+          <!-- Auth Tabs -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#14182b] border border-slate-800 mb-5">
+            <button id="tabSignIn" type="button" class="py-2 rounded-lg text-xs font-semibold bg-[#6344f5] text-white transition-all">Sign In</button>
+            <button id="tabSignUp" type="button" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Create Account</button>
+          </div>
+
+          <!-- Auth Form -->
+          <form id="authForm" class="space-y-3.5" novalidate>
+            <div id="fieldNameWrap" class="hidden">
+              <label for="authName" class="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="authName" type="text" placeholder="Alex Rivera" class="w-full bg-[#14182b] border border-slate-700/80 focus:border-violet-500 focus:outline-none rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="authEmail" class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+              <div class="relative">
+                <i data-lucide="mail" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="authEmail" type="email" value="demo@wallpaperdxd.app" placeholder="you@example.com" class="w-full bg-[#14182b] border border-slate-700/80 focus:border-violet-500 focus:outline-none rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="authPassword" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="authPassword" type="password" value="dxd2026" placeholder="Enter password" class="w-full bg-[#14182b] border border-slate-700/80 focus:border-violet-500 focus:outline-none rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500" />
+                <button id="btnTogglePass" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-0.5">
+              <label class="flex items-center gap-2 text-slate-400 cursor-pointer">
+                <input id="authRemember" type="checkbox" checked class="rounded border-slate-700 bg-slate-800 accent-violet-500" />
+                <span>Keep me signed in</span>
+              </label>
+              <span class="text-violet-400 font-medium">v2.4 Android</span>
+            </div>
+
+            <p id="authError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"></p>
+
+            <button id="btnAuthSubmit" type="submit" class="w-full btn-violet text-white font-semibold text-sm py-3 rounded-xl transition-all flex items-center justify-center gap-2">
+              <span id="authSubmitLabel">Sign In to Wallpaper DXD</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <div class="relative my-5">
+            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-800"></div></div>
+            <div class="relative flex justify-center text-[11px]"><span class="bg-[#0c0f1d] px-3 text-slate-500">OR INSTANT ACCESS</span></div>
+          </div>
+
+          <button id="btnDemoLogin" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#151a30] hover:bg-[#1c2340] border border-slate-700/80 text-slate-200 text-xs font-semibold transition-all flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+            <span>Continue as Presentation Guest</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== MAIN AUTHENTICATED APP ==================== -->
+      <div id="mainApp" class="hidden flex-1 flex flex-col overflow-hidden relative">
+
+        <!-- App Inner Top Bar (Matches Screenshot 2) -->
+        <div class="px-4 py-3 bg-[#0c0f1d]/95 border-b border-slate-800/80 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6344f5] to-[#a855f7] p-[1.5px] shrink-0">
+              <div class="w-full h-full rounded-[10px] bg-[#0e1224] flex items-center justify-center">
+                <i data-lucide="image" class="w-4 h-4 text-violet-400"></i>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-base font-extrabold tracking-tight text-white truncate">Wallpaper<span class="text-violet-400">DXD</span></span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/35">4K</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnShuffle" type="button" title="Random Wallpaper" class="w-9 h-9 rounded-xl bg-[#1a1f38] hover:bg-violet-600/30 border border-violet-500/35 text-violet-300 flex items-center justify-center transition-all">
+              <i data-lucide="dices" class="w-4 h-4"></i>
+            </button>
+            <button id="btnSoundToggle" type="button" title="UI Sound Effects" class="w-9 h-9 rounded-xl bg-[#1a1f38] hover:bg-slate-700/60 border border-slate-700/70 text-slate-300 flex items-center justify-center transition-all">
+              <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <button id="btnHeaderApk" type="button" class="h-9 px-3 rounded-xl btn-emerald text-white text-xs font-bold flex items-center gap-1.5 transition-all">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+              <span>APK</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable View Container -->
+        <div id="scrollContainer" class="app-scroll-area">
+
+          <!-- ========== VIEW 1: EXPLORE ========== -->
+          <section id="viewExplore" class="p-4 space-y-4">
+
+            <!-- Search Input -->
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="searchInput" type="text" placeholder="Search 30 wallpapers (anime, cars, wolf, #7c3aed)..." class="w-full bg-[#14182b] border border-slate-800 focus:border-violet-500 focus:outline-none rounded-2xl pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500" />
+              <button id="btnClearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Spotlight of the Day Hero Card (Matches Screenshot 2) -->
+            <div id="spotlightCard" class="relative rounded-2xl overflow-hidden border border-slate-700/70 min-h-[215px] flex flex-col justify-end p-4 sm:p-5">
+              <canvas id="spotlightCanvas" class="absolute inset-0 w-full h-full object-cover"></canvas>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090c18] via-[#090c18]/70 to-transparent"></div>
+              <div class="relative z-10 space-y-2.5">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-900/75 text-amber-300 border border-slate-600/60 backdrop-blur-sm">
+                  <i data-lucide="flame" class="w-3 h-3 text-amber-400"></i>
+                  Spotlight of the Day
+                </span>
+                <div>
+                  <h2 id="spotlightTitle" class="text-xl sm:text-2xl font-extrabold text-white leading-tight">Purple Lotus Bloom</h2>
+                  <p id="spotlightDesc" class="text-xs text-slate-300 mt-1 max-w-md">Glowing electric-violet lotus petals radiating softly on a pure black OLED canvas.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button id="btnSpotlightMockup" type="button" class="btn-violet text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>Live Mockup</span>
+                  </button>
+                  <button id="btnSpotlightAI" type="button" class="bg-slate-900/80 hover:bg-slate-800 border border-slate-600/70 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 backdrop-blur-sm">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-400"></i>
+                    <span>AI Assistant</span>
+                  </button>
+                  <button id="btnSpotlightDownload" type="button" class="bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/45 text-emerald-300 text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 backdrop-blur-sm">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Save 4K</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Filter & Sort Bar (Matches Screenshot 2) -->
+            <div class="glass-card rounded-2xl p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1 bg-[#0d1120] p-1 rounded-xl border border-slate-800">
+                  <button type="button" data-orient="all" class="orient-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#6344f5] text-white flex items-center gap-1">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-orient="mobile" title="Mobile Portrait" class="orient-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-orient="desktop" title="4K / 8K UHD" class="orient-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1">
+                    <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2 flex-1 justify-end">
+                  <select id="sortSelect" class="bg-[#0d1120] border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-violet-500">
+                    <option value="trending">Trending</option>
+                    <option value="newest">Newest</option>
+                    <option value="likes">Most Liked</option>
+                    <option value="az">Name A–Z</option>
+                  </select>
+                  <button id="btnColorFilterToggle" type="button" title="Filter by Color" class="w-9 h-9 rounded-xl bg-[#0d1120] border border-slate-700/80 hover:border-violet-500 text-slate-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Expandable Color Swatch Filter -->
+              <div id="colorFilterPanel" class="hidden pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] text-slate-400 font-medium mr-1">Color:</span>
+                <button type="button" data-color="" class="color-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-600 text-white">All</button>
+                <button type="button" data-color="purple" class="color-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0d1120] border border-slate-700 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>Purple</button>
+                <button type="button" data-color="blue" class="color-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0d1120] border border-slate-700 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Blue</button>
+                <button type="button" data-color="green" class="color-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0d1120] border border-slate-700 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Emerald</button>
+                <button type="button" data-color="red" class="color-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0d1120] border border-slate-700 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Crimson</button>
+                <button type="button" data-color="gold" class="color-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0d1120] border border-slate-700 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Gold</button>
+                <button type="button" data-color="black" class="color-chip flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0d1120] border border-slate-700 text-slate-200"><span class="w-2.5 h-2.5 rounded-full bg-black border border-slate-500"></span>AMOLED</button>
+              </div>
+            </div>
+
+            <!-- Grid Section Header -->
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-4 h-4 text-violet-400"></i>
+                <h3 class="text-sm font-bold text-white">Explore Wallpapers</h3>
+              </div>
+              <span id="wallpaperCountPill" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#14182b] border border-slate-800 text-slate-300">30 Wallpapers</span>
+            </div>
+
+            <!-- Wallpaper Grid -->
+            <div id="wallpaperGrid" class="grid grid-cols-2 gap-3">
+              <!-- Populated via JS -->
+            </div>
+          </section>
+
+          <!-- ========== VIEW 2: FAVORITES ========== -->
+          <section id="viewFavorites" class="hidden p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-lg font-extrabold text-white">Saved Favorites</h2>
+                <p class="text-xs text-slate-400">Your liked 4K & AMOLED wallpapers</p>
+              </div>
+              <span id="favCountLabel" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30">0 Saved</span>
+            </div>
+            <div id="favoritesGrid" class="grid grid-cols-2 gap-3"></div>
+            <div id="favoritesEmpty" class="hidden glass-card rounded-2xl p-8 text-center space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 mx-auto flex items-center justify-center">
+                <i data-lucide="heart" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-sm font-bold text-white">No favorites yet</h3>
+              <p class="text-xs text-slate-400">Tap the heart icon on any wallpaper to keep it handy here.</p>
+              <button id="btnFavExplore" type="button" class="btn-violet text-white text-xs font-semibold px-4 py-2 rounded-xl">Browse 30 Wallpapers</button>
+            </div>
+          </section>
+
+          <!-- ========== VIEW 3: WORKING AI CHATBOT ========== -->
+          <section id="viewChat" class="hidden flex flex-col h-full p-4 space-y-3">
+            <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6344f5] to-[#ec4899] flex items-center justify-center shadow-lg">
+                  <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+                    DXD AI Assistant
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  </h2>
+                  <p class="text-[11px] text-slate-400">Find wallpapers, match colors, or generate custom art</p>
+                </div>
+              </div>
+              <button id="btnClearChat" type="button" title="Reset Chat" class="p-2 rounded-lg bg-[#0d1120] border border-slate-800 text-slate-400 hover:text-white">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" class="chat-prompt-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#14182b] hover:bg-violet-600/30 border border-slate-700/80 text-slate-200" data-prompt="Show me anime wallpapers">Anime picks</button>
+              <button type="button" class="chat-prompt-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#14182b] hover:bg-violet-600/30 border border-slate-700/80 text-slate-200" data-prompt="Recommend dark AMOLED wallpapers">Dark AMOLED</button>
+              <button type="button" class="chat-prompt-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#14182b] hover:bg-violet-600/30 border border-slate-700/80 text-slate-200" data-prompt="Show sports cars">Sports Cars</button>
+              <button type="button" class="chat-prompt-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#14182b] hover:bg-violet-600/30 border border-slate-700/80 text-slate-200" data-prompt="Create a custom neon sunset wallpaper">Generate Custom</button>
+              <button type="button" class="chat-prompt-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#14182b] hover:bg-violet-600/30 border border-slate-700/80 text-slate-200" data-prompt="Surprise me with a random wallpaper">Surprise Me</button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="space-y-3 pb-2">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chatForm" class="flex items-center gap-2 pt-2 sticky bottom-0 bg-[#0c0f1d] py-2">
+              <input id="chatInput" type="text" placeholder="Ask for cars, anime, wolf, purple, or 'create neon wave'..." class="flex-1 bg-[#14182b] border border-slate-700/80 focus:border-violet-500 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500" />
+              <button type="submit" class="btn-violet text-white p-2.5 rounded-xl shrink-0">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </section>
+
+          <!-- ========== VIEW 4: BOARDS (COLLECTIONS) ========== -->
+          <section id="viewBoards" class="hidden p-4 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-extrabold text-white">My Boards</h2>
+                <p class="text-xs text-slate-400">Organize wallpapers into custom collections</p>
+              </div>
+              <button id="btnNewBoardToggle" type="button" class="btn-violet text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5">
+                <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                <span>New Board</span>
+              </button>
+            </div>
+
+            <!-- Inline Create Board Box -->
+            <form id="newBoardForm" class="hidden glass-card rounded-2xl p-3.5 flex items-center gap-2 animate-in">
+              <input id="newBoardInput" type="text" placeholder="Board name (e.g. Cyberpunk Setup)..." class="flex-1 bg-[#0d1120] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500" />
+              <button type="submit" class="btn-emerald text-white text-xs font-semibold px-3.5 py-2 rounded-xl">Create</button>
+            </form>
+
+            <div id="boardsList" class="space-y-3"></div>
+          </section>
+
+          <!-- ========== VIEW 5: PROFILE & ANDROID APK ========== -->
+          <section id="viewApk" class="hidden p-4 space-y-4">
+            <!-- User Profile Card -->
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="profileAvatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-base shrink-0">DX</div>
+                <div class="min-w-0">
+                  <h2 id="profileName" class="text-sm font-bold text-white truncate">Demo User</h2>
+                  <p id="profileEmail" class="text-xs text-slate-400 truncate">demo@wallpaperdxd.app</p>
+                </div>
+              </div>
+              <button id="btnProfileLogout" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-semibold shrink-0">Sign Out</button>
+            </div>
+
+            <!-- App Stats -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="glass-card rounded-2xl p-3 text-center">
+                <div id="statTotalWp" class="text-lg font-extrabold text-violet-400">30</div>
+                <div class="text-[11px] text-slate-400">Wallpapers</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3 text-center">
+                <div id="statFavs" class="text-lg font-extrabold text-rose-400">0</div>
+                <div class="text-[11px] text-slate-400">Favorites</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3 text-center">
+                <div id="statDownloads" class="text-lg font-extrabold text-emerald-400">0</div>
+                <div class="text-[11px] text-slate-400">Downloads</div>
+              </div>
+            </div>
+
+            <!-- Android Studio APK Build Card -->
+            <div class="glass-card rounded-2xl p-4 space-y-3 border-emerald-500/30">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="package" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Android Studio APK Package</h3>
+                  <p class="text-[11px] text-slate-400">com.wallpaperdxd.app • Kotlin + Material 3</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                This app is packaged with a complete Android Studio project (<span class="text-emerald-300 font-semibold">WallpaperDXD_AndroidStudio.zip</span>) including native <code class="text-violet-300">WallpaperManager</code> integration.
+              </p>
+              <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside bg-[#0d1120] p-3 rounded-xl border border-slate-800">
+                <li>Unzip <span class="text-white font-medium">WallpaperDXD_AndroidStudio.zip</span> on your computer.</li>
+                <li>Open the folder in <span class="text-white font-medium">Android Studio</span> and wait for Gradle sync.</li>
+                <li>Click <span class="text-emerald-300 font-medium">Build → Build Bundle(s) / APK(s) → Build APK(s)</span>.</li>
+                <li>Install <code class="text-violet-300">app-debug.apk</code> directly onto any Android device.</li>
+              </ol>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Bottom Navigation Bar (Matches Screenshot 2) -->
+        <nav class="app-bottom-nav">
+          <button type="button" data-nav="explore" class="nav-btn flex flex-col items-center justify-center gap-1 text-violet-400 w-16">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold">Explore</span>
+          </button>
+          <button type="button" data-nav="favorites" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white w-16">
+            <div class="relative">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+              <span id="badgeFav" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+            </div>
+            <span class="text-[10px] font-semibold">Favorites</span>
+          </button>
+          <button type="button" data-nav="chat" class="nav-btn flex flex-col items-center justify-center -mt-3 w-16">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6344f5] via-[#8b5cf6] to-[#ec4899] flex items-center justify-center text-white shadow-[0_6px_20px_rgba(124,58,237,0.5)] border border-white/20">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[10px] font-semibold text-violet-300 mt-1">AI Chat</span>
+          </button>
+          <button type="button" data-nav="boards" class="nav-btn relative flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white w-16">
+            <div class="relative">
+              <i data-lucide="folder-heart" class="w-5 h-5"></i>
+              <span id="badgeBoards" class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-violet-500 text-white text-[9px] font-bold flex items-center justify-center">2</span>
+            </div>
+            <span class="text-[10px] font-semibold">Boards</span>
+          </button>
+          <button type="button" data-nav="apk" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-400 hover:text-emerald-300 w-16">
+            <i data-lucide="download" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold">Get APK</span>
+          </button>
+        </nav>
+
+        <!-- ==================== WALLPAPER DETAIL MODAL (Matches Screenshots 1 & 3) ==================== -->
+        <div id="detailModal" class="hidden absolute inset-0 z-40 bg-[#0b0e1b] flex flex-col overflow-hidden animate-in">
+          <!-- Modal Header -->
+          <div class="px-4 py-3.5 border-b border-slate-800/90 flex items-start justify-between gap-2 shrink-0 bg-[#0b0e1b]">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="detailTitle" class="text-lg font-extrabold text-white truncate">Purple Lotus Bloom</h2>
+                <span id="detailBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-500/40">AMOLED</span>
+              </div>
+              <p id="detailMeta" class="text-xs text-slate-400 mt-0.5">Created by Dark Flora • Mastered in 1080 x 2340 (FHD+)</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btnDetailFav" type="button" class="w-10 h-10 rounded-xl bg-[#161b2e] border border-slate-700/80 flex items-center justify-center text-slate-300 transition-all">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </button>
+              <button id="btnCloseDetail" type="button" class="w-10 h-10 rounded-xl bg-[#161b2e] border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Modal Scrollable Content -->
+          <div class="flex-1 overflow-y-auto px-4 py-4 space-y-5 pb-24">
+            <!-- Vertical Phone Preview with Optional Split Compare -->
+            <div class="flex justify-center">
+              <div id="previewContainer" class="relative w-[205px] h-[365px] rounded-[24px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.75)] border border-slate-700/80 select-none bg-black">
+                <!-- Graded Canvas (Full) -->
+                <canvas id="detailCanvasGraded" width="410" height="730" class="absolute inset-0 w-full h-full object-cover"></canvas>
+                <!-- Original Canvas (Clipped for Split Compare) -->
+                <div id="splitOverlay" class="hidden absolute inset-0 overflow-hidden" style="width: 50%;">
+                  <canvas id="detailCanvasOriginal" width="410" height="730" class="w-[205px] h-[365px] max-w-none object-cover"></canvas>
+                </div>
+                <div id="splitHandle" class="hidden split-handle" style="left: 50%;">
+                  <div class="split-knob">
+                    <i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i>
+                  </div>
+                </div>
+                <input id="splitRange" type="range" min="5" max="95" value="50" class="hidden absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
+                <div id="splitLabels" class="hidden absolute top-2.5 inset-x-2.5 flex justify-between pointer-events-none z-10">
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/70 text-white">ORIGINAL</span>
+                  <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-violet-600/85 text-white">GRADED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons Row (Matches Screenshots 1 & 3) -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="btnSplitToggle" type="button" class="py-3 px-3 rounded-2xl bg-[#151a2e] hover:bg-[#1c233d] border border-slate-700/80 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="columns-2" class="w-4 h-4 text-slate-400"></i>
+                <span id="splitBtnLabel">Split Compare: OFF</span>
+              </button>
+              <button id="btnOpenLiveOS" type="button" class="py-3 px-3 rounded-2xl btn-violet text-white text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>Open Live Phone OS</span>
+              </button>
+            </div>
+
+            <!-- About This Wallpaper -->
+            <div class="space-y-1.5 pt-1 border-t border-slate-800/80">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">About This Wallpaper</h3>
+              <p id="detailDesc" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <!-- Color Palette -->
+            <div class="space-y-2">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Color Palette (Click to Copy)</h3>
+              <div id="detailPalette" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Color Grading Presets + Fine Tune -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Color Grading Presets</h3>
+                <button id="btnFineTuneToggle" type="button" class="text-xs font-semibold text-violet-400 hover:text-violet-300 flex items-center gap-1">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                  <span>Fine-Tune</span>
+                </button>
+              </div>
+              <div id="presetGrid" class="grid grid-cols-3 gap-2">
+                <button type="button" data-preset="original" class="preset-btn active py-2.5 px-2 rounded-xl bg-[#111526] border border-slate-800 text-xs font-semibold text-slate-300 truncate">Original</button>
+                <button type="button" data-preset="oled" class="preset-btn py-2.5 px-2 rounded-xl bg-[#111526] border border-slate-800 text-xs font-semibold text-slate-300 truncate">OLED Deep Bl...</button>
+                <button type="button" data-preset="vibrant" class="preset-btn py-2.5 px-2 rounded-xl bg-[#111526] border border-slate-800 text-xs font-semibold text-slate-300 truncate">Vibrant Pop</button>
+                <button type="button" data-preset="cyberpunk" class="preset-btn py-2.5 px-2 rounded-xl bg-[#111526] border border-slate-800 text-xs font-semibold text-slate-300 truncate">Cyberpunk</button>
+                <button type="button" data-preset="emerald" class="preset-btn py-2.5 px-2 rounded-xl bg-[#111526] border border-slate-800 text-xs font-semibold text-slate-300 truncate">Emerald Pop</button>
+                <button type="button" data-preset="vintage" class="preset-btn py-2.5 px-2 rounded-xl bg-[#111526] border border-slate-800 text-xs font-semibold text-slate-300 truncate">Vintage 35mm</button>
+              </div>
+
+              <!-- Fine-Tune Sliders -->
+              <div id="fineTunePanel" class="hidden glass-card rounded-2xl p-3.5 space-y-3 animate-in">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px]"><span class="text-slate-400">Brightness</span><span id="valBright" class="text-slate-200 font-semibold">100%</span></div>
+                  <input id="sliderBright" type="range" min="60" max="140" value="100" class="w-full" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px]"><span class="text-slate-400">Contrast</span><span id="valContrast" class="text-slate-200 font-semibold">100%</span></div>
+                  <input id="sliderContrast" type="range" min="70" max="160" value="100" class="w-full" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px]"><span class="text-slate-400">Saturation</span><span id="valSat" class="text-slate-200 font-semibold">100%</span></div>
+                  <input id="sliderSat" type="range" min="0" max="200" value="100" class="w-full" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px]"><span class="text-slate-400">Hue Shift</span><span id="valHue" class="text-slate-200 font-semibold">0°</span></div>
+                  <input id="sliderHue" type="range" min="-180" max="180" value="0" class="w-full" />
+                </div>
+                <button id="btnResetTune" type="button" class="text-[11px] font-semibold text-violet-400 hover:underline">Reset adjustments</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Bottom Bar in Detail Modal -->
+          <div class="absolute bottom-0 inset-x-0 p-3.5 bg-[#0c0f1d]/95 backdrop-blur-md border-t border-slate-800 flex items-center gap-2.5 z-20">
+            <button id="btnDetailBoard" type="button" class="px-3.5 py-3 rounded-xl bg-[#161b2e] hover:bg-[#1e253e] border border-slate-700/80 text-slate-200 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="folder-plus" class="w-4 h-4 text-violet-400"></i>
+              <span>Board</span>
+            </button>
+            <button id="btnDetailDownload" type="button" class="flex-1 py-3 rounded-xl btn-emerald text-white text-xs font-bold flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Full-Res PNG</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== LIVE PHONE OS SIMULATOR MODAL ==================== -->
+        <div id="liveOsModal" class="hidden absolute inset-0 z-50 bg-black flex flex-col overflow-hidden animate-in">
+          <canvas id="liveOsCanvas" width="540" height="1170" class="absolute inset-0 w-full h-full object-cover"></canvas>
+          <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/55"></div>
+
+          <!-- Top Live OS Controls -->
+          <div class="relative z-10 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-1 bg-black/55 backdrop-blur-md p-1 rounded-xl border border-white/15">
+              <button id="btnOsLock" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-violet-600 text-white">Lock Screen</button>
+              <button id="btnOsHome" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300">Home Screen</button>
+            </div>
+            <button id="btnCloseLiveOS" type="button" class="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Lock Screen Overlay -->
+          <div id="osLockView" class="relative z-10 flex-1 flex flex-col items-center justify-between py-10 px-6 text-center">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
+                <i data-lucide="lock" class="w-3 h-3"></i>
+                <span id="osDateText">Thursday, Dec 3</span>
+              </div>
+              <div id="osClockBig" class="text-6xl font-extrabold text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]">12:00</div>
+            </div>
+            <div class="w-full max-w-[280px] space-y-2">
+              <div class="bg-black/45 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-left flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl bg-violet-600 flex items-center justify-center shrink-0"><i data-lucide="image" class="w-4 h-4 text-white"></i></div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white truncate">Wallpaper DXD</div>
+                  <div class="text-[11px] text-slate-300 truncate">Live Android OS preview active</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Home Screen Overlay -->
+          <div id="osHomeView" class="hidden relative z-10 flex-1 flex flex-col justify-between px-5 pt-4 pb-6">
+            <!-- Material Search Pill -->
+            <div class="bg-black/45 backdrop-blur-md border border-white/15 rounded-full px-4 py-2.5 flex items-center justify-between text-white/85 text-xs">
+              <span class="flex items-center gap-2"><i data-lucide="search" class="w-3.5 h-3.5"></i> Search apps & web...</span>
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+            </div>
+
+            <!-- Android App Icons Grid -->
+            <div class="grid grid-cols-4 gap-4 my-auto pt-16">
+              <div class="flex flex-col items-center gap-1"><div class="w-12 h-12 rounded-2xl bg-emerald-500/90 flex items-center justify-center shadow-lg"><i data-lucide="phone" class="w-5 h-5 text-white"></i></div><span class="text-[10px] text-white font-medium drop-shadow">Phone</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-12 h-12 rounded-2xl bg-sky-500/90 flex items-center justify-center shadow-lg"><i data-lucide="message-square" class="w-5 h-5 text-white"></i></div><span class="text-[10px] text-white font-medium drop-shadow">Messages</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-12 h-12 rounded-2xl bg-amber-500/90 flex items-center justify-center shadow-lg"><i data-lucide="camera" class="w-5 h-5 text-white"></i></div><span class="text-[10px] text-white font-medium drop-shadow">Camera</span></div>
+              <div class="flex flex-col items-center gap-1"><div class="w-12 h-12 rounded-2xl bg-violet-600/95 flex items-center justify-center shadow-lg"><i data-lucide="image" class="w-5 h-5 text-white"></i></div><span class="text-[10px] text-white font-medium drop-shadow">DXD 4K</span></div>
+            </div>
+          </div>
+
+          <!-- Bottom Apply Button -->
+          <div class="relative z-10 p-4 flex items-center gap-2.5">
+            <button id="btnApplyWallpaper" type="button" class="flex-1 py-3.5 rounded-2xl btn-emerald text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xl">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Set as Android Wallpaper</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== SAVE TO BOARD MODAL ==================== -->
+        <div id="boardPickerModal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+          <div class="w-full max-w-sm bg-[#121629] border border-slate-700/80 rounded-2xl p-4 space-y-3 animate-in">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Save to Board</h3>
+              <button id="btnCloseBoardPicker" type="button" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="boardPickerList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#181f38] border border-violet-500/50 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl whitespace-nowrap max-w-[90%] truncate"></div>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CATALOG OF 30 UNIQUE, DISTINCT WALLPAPERS (6 CATEGORIES x 5 EACH)
+    // =========================================================================
+    const WALLPAPERS = [
+      // --- NATURE (1-5) ---
+      { id: 1, title: "Misty Alpine Peak", category: "Nature", badge: "4K UHD", creator: "Mountain Lens", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 2480, colorTag: "blue", palette: ["#3f6212", "#15803d", "#cbd5e1", "#1e293b", "#f8fafc"], desc: "Snow-dusted alpine ridge rising above evergreen pine slopes under crisp morning mist.", art: "alpine_peak" },
+      { id: 2, title: "Emerald Waterfall", category: "Nature", badge: "4K UHD", creator: "Wilderness Studio", res: "2160 x 3840 (4K UHD)", orient: "mobile", likes: 1920, colorTag: "green", palette: ["#064e3b", "#10b981", "#34d399", "#0f172a", "#a7f3d0"], desc: "Cascading silver water plunging into a luminous turquoise lagoon framed by mossy cliffs.", art: "waterfall" },
+      { id: 3, title: "Aurora Fjord", category: "Nature", badge: "4K UHD", creator: "Nordic Light", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 3150, colorTag: "green", palette: ["#022c22", "#10b981", "#6366f1", "#0f172a", "#6ee7b7"], desc: "Ribbons of emerald and violet northern lights dancing over a glass-still arctic fjord.", art: "aurora_fjord" },
+      { id: 4, title: "Golden Desert Dunes", category: "Nature", badge: "4K UHD", creator: "Sahara Frame", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 1540, colorTag: "gold", palette: ["#78350f", "#d97706", "#fbbf24", "#1e1b4b", "#fef3c7"], desc: "Sculpted amber sand ridges glowing beneath a deep indigo twilight sky and crescent moon.", art: "desert_dunes" },
+      { id: 5, title: "Sakura River Dusk", category: "Nature", badge: "4K UHD", creator: "Kyoto Mist", res: "2160 x 3840 (4K UHD)", orient: "mobile", likes: 2890, colorTag: "purple", palette: ["#4c1d95", "#ec4899", "#fbcfe8", "#1e1b4b", "#f9a8d4"], desc: "Blossoming cherry branches overhanging a tranquil dusk river dotted with drifting petals.", art: "sakura_river" },
+
+      // --- ANIMALS (6-10) ---
+      { id: 6, title: "Midnight Timber Wolf", category: "Animals", badge: "AMOLED", creator: "Apex Fauna", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 3420, colorTag: "blue", palette: ["#000000", "#1e3a8a", "#38bdf8", "#0f172a", "#e0f2fe"], desc: "Lone timber wolf silhouetted on a rocky cliff howling toward a luminous silver supermoon.", art: "timber_wolf" },
+      { id: 7, title: "Royal Bengal Tiger", category: "Animals", badge: "4K UHD", creator: "Wildcraft", res: "2160 x 3840 (4K UHD)", orient: "mobile", likes: 2710, colorTag: "gold", palette: ["#111827", "#ea580c", "#fbbf24", "#7c2d12", "#fef08a"], desc: "Piercing amber tiger eyes and bold dark stripes emerging from nocturnal jungle foliage.", art: "bengal_tiger" },
+      { id: 8, title: "Bioluminescent Jellyfish", category: "Animals", badge: "AMOLED", creator: "Deep Abyss", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 2960, colorTag: "purple", palette: ["#000000", "#06b6d4", "#a855f7", "#0f172a", "#f0abfc"], desc: "Translucent electric-cyan and magenta jellyfish drifting serenely in pure black ocean depths.", art: "jellyfish" },
+      { id: 9, title: "Golden Koi Sanctuary", category: "Animals", badge: "4K UHD", creator: "Zen Pond", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 2180, colorTag: "red", palette: ["#082f49", "#ef4444", "#f59e0b", "#0f172a", "#fde68a"], desc: "Twin crimson and gold koi fish gliding gracefully through ink-blue water with soft ripples.", art: "koi_pond" },
+      { id: 10, title: "Arctic Snow Owl", category: "Animals", badge: "4K UHD", creator: "Frost Wing", res: "2160 x 3840 (4K UHD)", orient: "mobile", likes: 1890, colorTag: "blue", palette: ["#0f172a", "#334155", "#f8fafc", "#fbbf24", "#94a3b8"], desc: "Silent snowy owl with glowing amber eyes perched on a frost-dusted pine bough at midnight.", art: "snow_owl" },
+
+      // --- ANIME (11-15) ---
+      { id: 11, title: "Crimson Torii Shrine", category: "Anime", badge: "4K UHD", creator: "Kitsune Art", res: "2160 x 3840 (4K UHD)", orient: "mobile", likes: 4120, colorTag: "red", palette: ["#180814", "#dc2626", "#f97316", "#3b0764", "#fecaca"], desc: "Vermilion Torii shrine standing in mirror-like twilight waters surrounded by floating spirit embers.", art: "torii_shrine" },
+      { id: 12, title: "Neo-Tokyo Rain Alley", category: "Anime", badge: "AMOLED", creator: "Akira Studio", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 3890, colorTag: "purple", palette: ["#050510", "#ec4899", "#06b6d4", "#4c1d95", "#67e8f9"], desc: "Rain-slicked cybernetic anime alleyway lit by vertical magenta and cyan neon signs.", art: "neotokyo_rain" },
+      { id: 13, title: "Ronin Blood Moon", category: "Anime", badge: "4K UHD", creator: "Bushido Ink", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 4510, colorTag: "red", palette: ["#09050a", "#991b1b", "#ef4444", "#1f2937", "#fca5a5"], desc: "Solitary katana ronin standing in wind-swept reeds before an enormous crimson full moon.", art: "ronin_moon" },
+      { id: 14, title: "Celestial Sky Train", category: "Anime", badge: "4K UHD", creator: "Starlight Rail", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 3340, colorTag: "blue", palette: ["#0c1445", "#3b82f6", "#fbbf24", "#1e1b4b", "#93c5fd"], desc: "Warmly lit express train gliding across a starlit viaduct above an ocean of glowing clouds.", art: "sky_train" },
+      { id: 15, title: "Spirit Bamboo Grove", category: "Anime", badge: "4K UHD", creator: "Ghibli Dreams", res: "2160 x 3840 (4K UHD)", orient: "mobile", likes: 2740, colorTag: "green", palette: ["#052e16", "#16a34a", "#facc15", "#0f172a", "#86efac"], desc: "Towering emerald bamboo stalks illuminated by drifting golden spirit lanterns at dusk.", art: "bamboo_lanterns" },
+
+      // --- CARS (16-20) ---
+      { id: 16, title: "Midnight JDM Drift", category: "Cars", badge: "4K UHD", creator: "Togue Garage", res: "2160 x 3840 (4K UHD)", orient: "mobile", likes: 4280, colorTag: "red", palette: ["#090b12", "#ef4444", "#f43f5e", "#1e293b", "#fda4af"], desc: "Widebody JDM sports coupe rear view with glowing LED tail lights reflecting on wet asphalt.", art: "jdm_drift" },
+      { id: 17, title: "Cyber GT Hypercar", category: "Cars", badge: "AMOLED", creator: "Velocity Lab", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 3940, colorTag: "purple", palette: ["#000000", "#7c3aed", "#c084fc", "#18181b", "#e9d5ff"], desc: "Stealth matte-black hypercar in a dark studio with razor-sharp electric violet DRL headlights.", art: "cyber_gt" },
+      { id: 18, title: "Sunset Coastal Coupe", category: "Cars", badge: "4K UHD", creator: "Outrun Drive", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 3090, colorTag: "gold", palette: ["#1e1b4b", "#f97316", "#ec4899", "#fbbf24", "#38bdf8"], desc: "Classic sports coupe cruising a palm-lined coastal highway toward a striped retro sun.", art: "sunset_coupe" },
+      { id: 19, title: "Apex F1 Night Race", category: "Cars", badge: "4K UHD", creator: "Pitwall Visuals", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 3670, colorTag: "blue", palette: ["#0a0f1f", "#0ea5e9", "#f97316", "#1e293b", "#bae6fd"], desc: "Open-wheel formula racer slicing through a night circuit with blistering aerodynamic light trails.", art: "f1_night" },
+      { id: 20, title: "Emerald Track Beast", category: "Cars", badge: "AMOLED", creator: "Carbon Forge", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 2820, colorTag: "green", palette: ["#020a07", "#059669", "#34d399", "#111827", "#a7f3d0"], desc: "Track-focused British racing green supercar silhouette with glowing emerald aero accents.", art: "emerald_supercar" },
+
+      // --- AMOLED (21-25) ---
+      { id: 21, title: "Purple Lotus Bloom", category: "AMOLED", badge: "AMOLED", creator: "Dark Flora", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 4650, colorTag: "purple", palette: ["#000000", "#7c3aed", "#c084fc", "#4c1d95", "#18181b"], desc: "Glowing electric-violet lotus petals radiating softly on a pure black OLED canvas.", art: "purple_lotus" },
+      { id: 22, title: "Obsidian Silk Waves", category: "AMOLED", badge: "AMOLED", creator: "OLED Craft", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 3120, colorTag: "black", palette: ["#000000", "#6366f1", "#ec4899", "#111827", "#a5b4fc"], desc: "Flowing iridescent silk waves sweeping cleanly across a zero-pixel pitch-black screen.", art: "obsidian_waves" },
+      { id: 23, title: "Prism Crystal Shard", category: "AMOLED", badge: "AMOLED", creator: "Refract Studio", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 2640, colorTag: "black", palette: ["#000000", "#06b6d4", "#8b5cf6", "#0f172a", "#67e8f9"], desc: "Levitating dark obsidian prism splitting a laser beam into cyan and ultraviolet rays.", art: "prism_shard" },
+      { id: 24, title: "Molten Gold Horizon", category: "AMOLED", badge: "AMOLED", creator: "Aurelia Minimal", res: "1080 x 2340 (FHD+)", orient: "desktop", likes: 2490, colorTag: "gold", palette: ["#000000", "#d97706", "#fbbf24", "#451a03", "#fef3c7"], desc: "Minimalist luminous molten-gold ring floating in crisp contrast against pure OLED black.", art: "molten_gold" },
+      { id: 25, title: "Neon Circuit Pulse", category: "AMOLED", badge: "AMOLED", creator: "Silicon Core", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 2310, colorTag: "green", palette: ["#000000", "#10b981", "#06b6d4", "#064e3b", "#6ee7b7"], desc: "Precision glowing emerald and cyan microchip pathways pulsing across a matte-black board.", art: "neon_circuit" },
+
+      // --- SPACE & SCI-FI (26-30) ---
+      { id: 26, title: "Event Horizon", category: "Space", badge: "8K", creator: "Deep Cosmos", res: "2160 x 3840 (8K UHD)", orient: "desktop", likes: 4890, colorTag: "gold", palette: ["#000000", "#ea580c", "#fbbf24", "#1c1917", "#fed7aa"], desc: "Supermassive black hole bending starlight into a blazing golden-amber accretion halo.", art: "black_hole" },
+      { id: 27, title: "Ringed Saturn Canyon", category: "Space", badge: "4K UHD", creator: "Exoplanet Art", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 3260, colorTag: "red", palette: ["#0f0a1a", "#c2410c", "#f59e0b", "#312e81", "#fed7aa"], desc: "Colossal ringed gas giant looming over dark crimson basalt canyons on a distant moon.", art: "saturn_canyon" },
+      { id: 28, title: "Orion Nebula Veil", category: "Space", badge: "8K", creator: "Astro Capture", res: "2160 x 3840 (8K UHD)", orient: "mobile", likes: 3780, colorTag: "purple", palette: ["#050514", "#7c3aed", "#ec4899", "#06b6d4", "#f5d0fe"], desc: "Swirling interstellar violet, rose, and teal cosmic dust clouds packed with newborn stars.", art: "orion_nebula" },
+      { id: 29, title: "Orbital Station Dawn", category: "Space", badge: "4K UHD", creator: "Horizon Zero", res: "2160 x 3840 (4K UHD)", orient: "desktop", likes: 2910, colorTag: "blue", palette: ["#020617", "#0284c7", "#38bdf8", "#0f172a", "#e0f2fe"], desc: "Rotating orbital ring station silhouetted against Earth's glowing electric-blue atmosphere.", art: "orbital_dawn" },
+      { id: 30, title: "Solar Eclipse Corona", category: "Space", badge: "AMOLED", creator: "Totality Lab", res: "1080 x 2340 (FHD+)", orient: "mobile", likes: 4050, colorTag: "black", palette: ["#000000", "#38bdf8", "#818cf8", "#0f172a", "#ffffff"], desc: "Total solar eclipse with a blinding diamond-ring flare suspended in deep space.", art: "solar_eclipse" }
+    ];
+
+    const CATEGORIES = ["All", "Nature", "Animals", "Anime", "Cars", "AMOLED", "Space"];
+
+    const PRESETS = {
+      original:  { bright: 100, contrast: 100, sat: 100, hue: 0 },
+      oled:      { bright: 82,  contrast: 138, sat: 112, hue: 0 },
+      vibrant:   { bright: 106, contrast: 115, sat: 155, hue: 0 },
+      cyberpunk: { bright: 98,  contrast: 125, sat: 165, hue: 35 },
+      emerald:   { bright: 102, contrast: 118, sat: 145, hue: -45 },
+      vintage:   { bright: 96,  contrast: 92,  sat: 72,  hue: -18 }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      user: null,
+      authMode: 'signin',
+      viewMode: 'mobile', // 'mobile' | 'desktop'
+      activeTab: 'explore',
+      category: 'All',
+      orient: 'all',
+      sort: 'trending',
+      colorFilter: '',
+      search: '',
+      soundOn: true,
+      favorites: [21, 11, 16, 6],
+      boards: [
+        { id: 'b1', name: 'AMOLED Essentials', items: [21, 22, 23, 30] },
+        { id: 'b2', name: 'Midnight Rides & Anime', items: [16, 17, 11, 12] }
+      ],
+      downloadsCount: 0,
+      spotlightId: 21,
+      selectedWpId: null,
+      splitCompare: false,
+      activePreset: 'original',
+      tune: { bright: 100, contrast: 100, sat: 100, hue: 0 },
+      chatHistory: [],
+      nextCustomId: 31
+    };
+
+    const thumbCache = new Map();
+    let audioCtx = null;
+
+    function playClickSound() {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(280, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. PROCEDURAL WATERMARK-FREE WALLPAPER ART ENGINE (30 UNIQUE RENDERERS)
+    // =========================================================================
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function() {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function drawStars(ctx, w, h, count, seed, maxY = 0.65) {
+      const rnd = seededRand(seed);
+      for (let i = 0; i < count; i++) {
+        const x = rnd() * w;
+        const y = rnd() * h * maxY;
+        const r = rnd() * 1.6 + 0.4;
+        ctx.fillStyle = `rgba(255,255,255,${0.25 + rnd() * 0.75})`;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawMountainLayer(ctx, w, h, yBase, amp, color, seed, peaks = 5) {
+      const rnd = seededRand(seed);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, yBase);
+      const step = w / peaks;
+      for (let i = 1; i <= peaks; i++) {
+        const px = i * step;
+        const py = yBase - (rnd() * amp + amp * 0.25);
+        const mx = px - step * 0.5;
+        const my = yBase - (rnd() * amp * 0.4);
+        ctx.lineTo(mx, my);
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function renderWallpaperArtwork(ctx, w, h, wp) {
+      ctx.save();
+      ctx.clearRect(0, 0, w, h);
+      const art = wp.art;
+
+      if (art === "alpine_peak") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#1e3a5f"); g.addColorStop(0.45, "#7dd3fc"); g.addColorStop(0.68, "#e2e8f0"); g.addColorStop(1, "#0f172a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Clouds
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath(); ctx.ellipse(w*(0.15+i*0.18), h*(0.14+(i%2)*0.06), w*0.22, h*0.035, 0, 0, Math.PI*2); ctx.fill();
+        }
+        // Distant snowy peak
+        ctx.fillStyle = "#94a3b8";
+        ctx.beginPath(); ctx.moveTo(0, h*0.62); ctx.lineTo(w*0.28, h*0.34); ctx.lineTo(w*0.52, h*0.44); ctx.lineTo(w*0.76, h*0.30); ctx.lineTo(w, h*0.55); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
+        // Snow highlights
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath(); ctx.moveTo(w*0.28, h*0.34); ctx.lineTo(w*0.38, h*0.42); ctx.lineTo(w*0.22, h*0.44); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(w*0.76, h*0.30); ctx.lineTo(w*0.86, h*0.42); ctx.lineTo(w*0.68, h*0.40); ctx.fill();
+        // Mid ridge & valley mist
+        drawMountainLayer(ctx, w, h, h*0.66, h*0.14, "#1e293b", 11, 4);
+        const mist = ctx.createLinearGradient(0, h*0.55, 0, h*0.76);
+        mist.addColorStop(0, "rgba(226,232,240,0)"); mist.addColorStop(0.5, "rgba(226,232,240,0.5)"); mist.addColorStop(1, "rgba(15,23,42,0)");
+        ctx.fillStyle = mist; ctx.fillRect(0, h*0.55, w, h*0.22);
+        // Pine treeline foreground
+        ctx.fillStyle = "#14532d";
+        ctx.fillRect(0, h*0.78, w, h*0.22);
+        const rnd = seededRand(101);
+        for (let i = 0; i < 28; i++) {
+          const tx = (i / 27) * w;
+          const th = h * (0.09 + rnd() * 0.1);
+          const tw = w * (0.06 + rnd() * 0.04);
+          ctx.fillStyle = i % 2 === 0 ? "#166534" : "#052e16";
+          ctx.beginPath(); ctx.moveTo(tx, h*0.82 - th); ctx.lineTo(tx - tw, h*0.88); ctx.lineTo(tx + tw, h*0.88); ctx.fill();
+        }
+      }
+      else if (art === "waterfall") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#022c22"); g.addColorStop(0.5, "#064e3b"); g.addColorStop(1, "#042f2e");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Sun rays through canopy
+        const ray = ctx.createRadialGradient(w*0.5, h*0.08, 5, w*0.5, h*0.35, w*0.75);
+        ray.addColorStop(0, "rgba(167,243,208,0.45)"); ray.addColorStop(1, "rgba(6,78,59,0)");
+        ctx.fillStyle = ray; ctx.fillRect(0, 0, w, h);
+        // Left & right cliffs
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w*0.36, 0); ctx.lineTo(w*0.31, h*0.72); ctx.lineTo(0, h*0.8); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(w, 0); ctx.lineTo(w*0.64, 0); ctx.lineTo(w*0.69, h*0.72); ctx.lineTo(w, h*0.8); ctx.fill();
+        // Waterfall stream
+        const wf = ctx.createLinearGradient(0, h*0.12, 0, h*0.76);
+        wf.addColorStop(0, "#a7f3d0"); wf.addColorStop(0.5, "#e0f2fe"); wf.addColorStop(1, "#34d399");
+        ctx.fillStyle = wf;
+        ctx.fillRect(w*0.37, h*0.1, w*0.26, h*0.65);
+        // Water streaks
+        ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = Math.max(1.5, w*0.008);
+        for (let i = 0; i < 9; i++) {
+          const sx = w * (0.39 + i * 0.027);
+          ctx.beginPath(); ctx.moveTo(sx, h*0.12); ctx.lineTo(sx, h*0.73); ctx.stroke();
+        }
+        // Glowing lagoon
+        const pool = ctx.createRadialGradient(w*0.5, h*0.76, 8, w*0.5, h*0.84, w*0.58);
+        pool.addColorStop(0, "rgba(255,255,255,0.85)"); pool.addColorStop(0.35, "rgba(52,211,153,0.75)"); pool.addColorStop(1, "#022c22");
+        ctx.fillStyle = pool; ctx.fillRect(0, h*0.73, w, h*0.27);
+      }
+      else if (art === "aurora_fjord") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#020617"); g.addColorStop(0.55, "#0f172a"); g.addColorStop(1, "#022c22");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 90, 33, 0.55);
+        // Aurora ribbons
+        for (let r = 0; r < 3; r++) {
+          const ag = ctx.createLinearGradient(0, h*0.1, w, h*0.48);
+          ag.addColorStop(0, "rgba(16,185,129,0)");
+          ag.addColorStop(0.4, r === 1 ? "rgba(139,92,246,0.55)" : "rgba(52,211,153,0.65)");
+          ag.addColorStop(0.75, "rgba(6,182,212,0.45)");
+          ag.addColorStop(1, "rgba(16,185,129,0)");
+          ctx.fillStyle = ag;
+          ctx.beginPath();
+          ctx.moveTo(0, h*(0.24 + r*0.07));
+          ctx.bezierCurveTo(w*0.3, h*(0.06 + r*0.05), w*0.65, h*(0.38 - r*0.04), w, h*(0.16 + r*0.06));
+          ctx.lineTo(w, h*(0.36 + r*0.06));
+          ctx.bezierCurveTo(w*0.65, h*(0.52 - r*0.04), w*0.3, h*(0.22 + r*0.05), 0, h*(0.38 + r*0.07));
+          ctx.closePath(); ctx.fill();
+        }
+        drawMountainLayer(ctx, w, h, h*0.66, h*0.18, "#020617", 34, 5);
+        // Fjord reflection
+        const ref = ctx.createLinearGradient(0, h*0.66, 0, h);
+        ref.addColorStop(0, "#064e3b"); ref.addColorStop(0.4, "#0f172a"); ref.addColorStop(1, "#020617");
+        ctx.fillStyle = ref; ctx.fillRect(0, h*0.66, w, h*0.34);
+        ctx.fillStyle = "rgba(52,211,153,0.28)";
+        for (let i = 0; i < 12; i++) {
+          ctx.fillRect(w*(0.15 + (i%3)*0.12), h*(0.70 + i*0.024), w*(0.45 - i*0.02), 2);
+        }
+      }
+      else if (art === "desert_dunes") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#1e1b4b"); g.addColorStop(0.38, "#7c2d12"); g.addColorStop(0.6, "#f59e0b"); g.addColorStop(1, "#451a03");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 50, 44, 0.35);
+        // Crescent Moon
+        ctx.fillStyle = "#fef3c7";
+        ctx.beginPath(); ctx.arc(w*0.72, h*0.2, w*0.08, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#2b1d4a";
+        ctx.beginPath(); ctx.arc(w*0.76, h*0.185, w*0.074, 0, Math.PI*2); ctx.fill();
+        // Sweeping dunes
+        const dunes = [
+          { y: 0.56, c: "#d97706", s: 0.08 },
+          { y: 0.67, c: "#b45309", s: -0.09 },
+          { y: 0.78, c: "#78350f", s: 0.1 },
+          { y: 0.88, c: "#451a03", s: -0.07 }
+        ];
+        dunes.forEach(d => {
+          ctx.fillStyle = d.c;
+          ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, h*d.y);
+          ctx.quadraticCurveTo(w*0.5, h*(d.y + d.s), w, h*(d.y - d.s*0.5));
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        });
+      }
+      else if (art === "sakura_river") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#1e1b4b"); g.addColorStop(0.45, "#6b21a8"); g.addColorStop(0.7, "#ec4899"); g.addColorStop(1, "#1e1b4b");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Glowing sun/moon on horizon
+        const sun = ctx.createRadialGradient(w*0.5, h*0.6, 5, w*0.5, h*0.6, w*0.35);
+        sun.addColorStop(0, "#fef3c7"); sun.addColorStop(0.35, "rgba(249,168,212,0.7)"); sun.addColorStop(1, "rgba(236,72,153,0)");
+        ctx.fillStyle = sun; ctx.fillRect(0, h*0.25, w, h*0.5);
+        // River
+        ctx.fillStyle = "#2e1065"; ctx.fillRect(0, h*0.66, w, h*0.34);
+        ctx.fillStyle = "rgba(251,207,232,0.35)";
+        for (let i = 0; i < 14; i++) ctx.fillRect(w*0.35 + Math.sin(i)*w*0.08, h*(0.68 + i*0.022), w*0.3 - i*3, 2);
+        // Sakura branch & blossoms
+        ctx.strokeStyle = "#1c0a2b"; ctx.lineWidth = Math.max(4, w*0.022);
+        ctx.beginPath(); ctx.moveTo(0, h*0.18); ctx.quadraticCurveTo(w*0.45, h*0.25, w*0.82, h*0.14); ctx.stroke();
+        const rnd = seededRand(55);
+        for (let i = 0; i < 55; i++) {
+          const bx = rnd() * w;
+          const by = i < 35 ? h*(0.08 + rnd()*0.22) : h*(0.3 + rnd()*0.65);
+          ctx.fillStyle = i % 3 === 0 ? "#fbcfe8" : "#f472b6";
+          ctx.beginPath(); ctx.ellipse(bx, by, w*0.022, w*0.012, rnd()*Math.PI, 0, Math.PI*2); ctx.fill();
+        }
+      }
+      else if (art === "timber_wolf") {
+        ctx.fillStyle = "#02040a"; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 80, 61, 0.7);
+        // Giant silver moon
+        const mg = ctx.createRadialGradient(w*0.5, h*0.33, w*0.05, w*0.5, h*0.33, w*0.42);
+        mg.addColorStop(0, "#f8fafc"); mg.addColorStop(0.48, "#bae6fd"); mg.addColorStop(0.55, "rgba(56,189,248,0.28)"); mg.addColorStop(1, "rgba(2,4,10,0)");
+        ctx.fillStyle = mg; ctx.fillRect(0, 0, w, h*0.7);
+        ctx.fillStyle = "#e0f2fe";
+        ctx.beginPath(); ctx.arc(w*0.5, h*0.33, w*0.22, 0, Math.PI*2); ctx.fill();
+        // Crag & howling wolf silhouette
+        ctx.fillStyle = "#030712";
+        ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, h*0.72); ctx.lineTo(w*0.42, h*0.62); ctx.lineTo(w*0.66, h*0.68); ctx.lineTo(w, h*0.82); ctx.lineTo(w, h); ctx.fill();
+        // Wolf body + raised howling head
+        ctx.beginPath();
+        ctx.moveTo(w*0.36, h*0.64); ctx.lineTo(w*0.42, h*0.52); ctx.lineTo(w*0.48, h*0.46);
+        ctx.lineTo(w*0.51, h*0.41); ctx.lineTo(w*0.55, h*0.44); ctx.lineTo(w*0.60, h*0.38);
+        ctx.lineTo(w*0.62, h*0.41); ctx.lineTo(w*0.56, h*0.49); ctx.lineTo(w*0.58, h*0.66);
+        ctx.closePath(); ctx.fill();
+        // Glowing cyan eye
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath(); ctx.arc(w*0.54, h*0.445, w*0.011, 0, Math.PI*2); ctx.fill();
+      }
+      else if (art === "bengal_tiger") {
+        const g = ctx.createRadialGradient(w*0.5, h*0.44, 10, w*0.5, h*0.5, w*0.8);
+        g.addColorStop(0, "#c2410c"); g.addColorStop(0.55, "#431407"); g.addColorStop(1, "#09090b");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Geometric tiger stripes
+        ctx.fillStyle = "#09090b";
+        for (let i = 0; i < 9; i++) {
+          const y = h*(0.1 + i*0.09);
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w*0.36, y + h*0.03); ctx.lineTo(0, y + h*0.055); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(w, y); ctx.lineTo(w*0.64, y + h*0.03); ctx.lineTo(w, y + h*0.055); ctx.fill();
+        }
+        // Central forehead marks
+        ctx.beginPath(); ctx.moveTo(w*0.5, h*0.24); ctx.lineTo(w*0.42, h*0.34); ctx.lineTo(w*0.58, h*0.34); ctx.fill();
+        // Piercing glowing amber eyes
+        [0.34, 0.66].forEach(ex => {
+          const eg = ctx.createRadialGradient(w*ex, h*0.45, 2, w*ex, h*0.45, w*0.12);
+          eg.addColorStop(0, "#fef08a"); eg.addColorStop(0.45, "#f59e0b"); eg.addColorStop(1, "rgba(245,158,11,0)");
+          ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(w*ex, h*0.45, w*0.12, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath(); ctx.ellipse(w*ex, h*0.45, w*0.075, h*0.022, ex < 0.5 ? 0.15 : -0.15, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#09090b";
+          ctx.beginPath(); ctx.ellipse(w*ex, h*0.45, w*0.016, h*0.02, 0, 0, Math.PI*2); ctx.fill();
+        });
+      }
+      else if (art === "jellyfish") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        // Bioluminescent glow
+        const jg = ctx.createRadialGradient(w*0.5, h*0.38, 10, w*0.5, h*0.42, w*0.62);
+        jg.addColorStop(0, "rgba(217,70,239,0.75)"); jg.addColorStop(0.45, "rgba(6,182,212,0.45)"); jg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = jg; ctx.fillRect(0, 0, w, h);
+        // Flowing tentacles
+        for (let i = 0; i < 11; i++) {
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(34,211,238,0.75)" : "rgba(232,121,249,0.7)";
+          ctx.lineWidth = Math.max(1.5, w*0.009);
+          const sx = w*(0.28 + i*0.044);
+          ctx.beginPath(); ctx.moveTo(sx, h*0.42);
+          ctx.bezierCurveTo(sx - w*0.08, h*0.58, sx + w*0.09, h*0.72, sx - w*0.03, h*0.88);
+          ctx.stroke();
+        }
+        // Dome bell
+        const bell = ctx.createRadialGradient(w*0.5, h*0.34, 6, w*0.5, h*0.38, w*0.32);
+        bell.addColorStop(0, "#ffffff"); bell.addColorStop(0.4, "#e879f9"); bell.addColorStop(0.85, "#06b6d4"); bell.addColorStop(1, "rgba(6,182,212,0.1)");
+        ctx.fillStyle = bell;
+        ctx.beginPath(); ctx.arc(w*0.5, h*0.41, w*0.26, Math.PI, 0); ctx.quadraticCurveTo(w*0.5, h*0.46, w*0.24, h*0.41); ctx.fill();
+        drawStars(ctx, w, h, 35, 88, 1);
+      }
+      else if (art === "koi_pond") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#082f49"); g.addColorStop(0.5, "#0c4a6e"); g.addColorStop(1, "#020617");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Water ripples
+        ctx.strokeStyle = "rgba(186,230,253,0.18)"; ctx.lineWidth = 2;
+        [0.25, 0.55, 0.8].forEach((ry, idx) => {
+          ctx.beginPath(); ctx.arc(w*(0.3+idx*0.2), h*ry, w*(0.18+idx*0.06), 0, Math.PI*2); ctx.stroke();
+        });
+        // Twin Yin-Yang Koi
+        const drawKoi = (cx, cy, rot, c1, c2) => {
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+          ctx.fillStyle = c1;
+          ctx.beginPath(); ctx.ellipse(0, 0, w*0.11, h*0.09, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = c2;
+          ctx.beginPath(); ctx.ellipse(0, -h*0.02, w*0.06, h*0.04, 0.2, 0, Math.PI*2); ctx.fill();
+          // Tail
+          ctx.fillStyle = c1;
+          ctx.beginPath(); ctx.moveTo(0, h*0.07); ctx.lineTo(-w*0.08, h*0.15); ctx.lineTo(w*0.08, h*0.15); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        };
+        drawKoi(w*0.42, h*0.38, -0.35, "#f97316", "#fef3c7");
+        drawKoi(w*0.58, h*0.62, 2.8, "#ef4444", "#ffffff");
+        // Lotus pads
+        ctx.fillStyle = "#14532d";
+        ctx.beginPath(); ctx.arc(w*0.14, h*0.2, w*0.14, 0.3, Math.PI*2 - 0.3); ctx.lineTo(w*0.14, h*0.2); ctx.fill();
+        ctx.beginPath(); ctx.arc(w*0.88, h*0.82, w*0.16, 1.2, Math.PI*2 + 0.6); ctx.lineTo(w*0.88, h*0.82); ctx.fill();
+      }
+      else if (art === "snow_owl") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#0f172a"); g.addColorStop(0.6, "#1e293b"); g.addColorStop(1, "#020617");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 70, 105, 0.85);
+        // Owl silhouette in crisp snow white
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath(); ctx.ellipse(w*0.5, h*0.52, w*0.26, h*0.2, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath(); ctx.arc(w*0.5, h*0.36, w*0.21, 0, Math.PI*2); ctx.fill();
+        // Glowing golden eyes
+        [0.41, 0.59].forEach(ex => {
+          ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(w*ex, h*0.36, w*0.048, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#09090b"; ctx.beginPath(); ctx.arc(w*ex, h*0.36, w*0.024, 0, Math.PI*2); ctx.fill();
+        });
+        // Beak
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath(); ctx.moveTo(w*0.5, h*0.38); ctx.lineTo(w*0.47, h*0.42); ctx.lineTo(w*0.53, h*0.42); ctx.fill();
+        // Frost branch
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = Math.max(8, w*0.04);
+        ctx.beginPath(); ctx.moveTo(0, h*0.74); ctx.quadraticCurveTo(w*0.5, h*0.69, w, h*0.76); ctx.stroke();
+      }
+      else if (art === "torii_shrine") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#1c0824"); g.addColorStop(0.5, "#7f1d1d"); g.addColorStop(0.68, "#f97316"); g.addColorStop(1, "#0f0714");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 45, 111, 0.45);
+        // Glowing sun behind gate
+        ctx.fillStyle = "rgba(254,215,170,0.85)";
+        ctx.beginPath(); ctx.arc(w*0.5, h*0.52, w*0.24, 0, Math.PI*2); ctx.fill();
+        // Vermilion Torii Gate
+        ctx.fillStyle = "#dc2626";
+        ctx.fillRect(w*0.28, h*0.35, w*0.055, h*0.35);
+        ctx.fillRect(w*0.665, h*0.35, w*0.055, h*0.35);
+        ctx.fillRect(w*0.2, h*0.43, w*0.6, h*0.032);
+        ctx.beginPath(); ctx.moveTo(w*0.12, h*0.33); ctx.quadraticCurveTo(w*0.5, h*0.38, w*0.88, h*0.33);
+        ctx.lineTo(w*0.84, h*0.38); ctx.quadraticCurveTo(w*0.5, h*0.41, w*0.16, h*0.38); ctx.fill();
+        // Water reflection
+        ctx.fillStyle = "rgba(15,7,20,0.65)"; ctx.fillRect(0, h*0.7, w, h*0.3);
+        ctx.fillStyle = "rgba(220,38,38,0.45)";
+        ctx.fillRect(w*0.28, h*0.7, w*0.055, h*0.2); ctx.fillRect(w*0.665, h*0.7, w*0.055, h*0.2);
+      }
+      else if (art === "neotokyo_rain") {
+        ctx.fillStyle = "#050510"; ctx.fillRect(0, 0, w, h);
+        // Cyber skyscrapers
+        const rnd = seededRand(122);
+        for (let i = 0; i < 8; i++) {
+          const bw = w * (0.14 + rnd()*0.1);
+          const bh = h * (0.35 + rnd()*0.4);
+          ctx.fillStyle = i % 2 === 0 ? "#0f1026" : "#151636";
+          ctx.fillRect(i * w*0.13, h*0.72 - bh, bw, bh);
+        }
+        // Glowing vertical neon signs
+        const signs = [
+          { x: 0.14, y: 0.22, w: 0.08, h: 0.24, c: "#ec4899" },
+          { x: 0.78, y: 0.18, w: 0.09, h: 0.28, c: "#06b6d4" },
+          { x: 0.28, y: 0.34, w: 0.07, h: 0.18, c: "#a855f7" },
+          { x: 0.65, y: 0.32, w: 0.07, h: 0.2, c: "#f43f5e" }
+        ];
+        signs.forEach(s => {
+          ctx.shadowColor = s.c; ctx.shadowBlur = 18;
+          ctx.fillStyle = s.c; ctx.fillRect(w*s.x, h*s.y, w*s.w, h*s.h);
+          ctx.shadowBlur = 0;
+        });
+        // Wet reflective street
+        const st = ctx.createLinearGradient(0, h*0.7, 0, h);
+        st.addColorStop(0, "#120c28"); st.addColorStop(1, "#030308");
+        ctx.fillStyle = st; ctx.fillRect(0, h*0.7, w, h*0.3);
+        ctx.fillStyle = "rgba(236,72,153,0.35)"; ctx.fillRect(w*0.14, h*0.73, w*0.12, h*0.24);
+        ctx.fillStyle = "rgba(6,182,212,0.35)"; ctx.fillRect(w*0.74, h*0.73, w*0.12, h*0.24);
+        // Rain streaks
+        ctx.strokeStyle = "rgba(186,230,253,0.3)"; ctx.lineWidth = 1;
+        for (let i = 0; i < 60; i++) {
+          const rx = rnd()*w, ry = rnd()*h;
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 18); ctx.stroke();
+        }
+      }
+      else if (art === "ronin_moon") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#09040a"); g.addColorStop(0.55, "#2b0912"); g.addColorStop(1, "#050205");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Colossal Crimson Blood Moon
+        const mg = ctx.createRadialGradient(w*0.5, h*0.42, w*0.1, w*0.5, h*0.42, w*0.48);
+        mg.addColorStop(0, "#ef4444"); mg.addColorStop(0.65, "#991b1b"); mg.addColorStop(1, "rgba(153,27,27,0)");
+        ctx.fillStyle = mg; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.arc(w*0.5, h*0.42, w*0.32, 0, Math.PI*2); ctx.fill();
+        // Ronin silhouette + straw kasa hat + katana
+        ctx.fillStyle = "#050205";
+        ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, h*0.74); ctx.quadraticCurveTo(w*0.5, h*0.68, w, h*0.76); ctx.lineTo(w, h); ctx.fill();
+        // Hat
+        ctx.beginPath(); ctx.moveTo(w*0.32, h*0.55); ctx.lineTo(w*0.5, h*0.48); ctx.lineTo(w*0.68, h*0.55); ctx.closePath(); ctx.fill();
+        // Cloak
+        ctx.beginPath(); ctx.moveTo(w*0.43, h*0.55); ctx.lineTo(w*0.57, h*0.55); ctx.lineTo(w*0.63, h*0.74); ctx.lineTo(w*0.37, h*0.74); ctx.fill();
+        // Katana diagonal
+        ctx.strokeStyle = "#fca5a5"; ctx.lineWidth = Math.max(2, w*0.008);
+        ctx.beginPath(); ctx.moveTo(w*0.26, h*0.66); ctx.lineTo(w*0.76, h*0.58); ctx.stroke();
+      }
+      else if (art === "sky_train") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#090d2e"); g.addColorStop(0.55, "#1d4ed8"); g.addColorStop(1, "#0f172a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 100, 144, 0.55);
+        // Fluffy glowing cloud ocean
+        ctx.fillStyle = "rgba(191,219,254,0.28)";
+        for (let i = 0; i < 8; i++) {
+          ctx.beginPath(); ctx.arc(w*(i*0.16), h*0.76, w*0.2, 0, Math.PI*2); ctx.fill();
+        }
+        // Viaduct bridge
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(0, h*0.58, w, h*0.03);
+        for (let i = 0; i < 6; i++) ctx.fillRect(w*(0.1 + i*0.17), h*0.6, w*0.035, h*0.25);
+        // Illuminated Express Train
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(w*0.08, h*0.525, w*0.84, h*0.055);
+        ctx.fillStyle = "#fde047";
+        for (let i = 0; i < 10; i++) ctx.fillRect(w*(0.12 + i*0.078), h*0.54, w*0.05, h*0.022);
+      }
+      else if (art === "bamboo_lanterns") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#022c22"); g.addColorStop(0.6, "#064e3b"); g.addColorStop(1, "#052e16");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Bamboo stalks
+        for (let i = 0; i < 9; i++) {
+          const bx = w*(0.06 + i*0.115);
+          ctx.fillStyle = i % 2 === 0 ? "#14532d" : "#166534";
+          ctx.fillRect(bx, 0, w*0.045, h);
+          ctx.fillStyle = "#052e16";
+          for (let j = 1; j < 7; j++) ctx.fillRect(bx, h*(j*0.15), w*0.045, 3);
+        }
+        // Floating golden spirit lanterns
+        const lanterns = [[0.28, 0.34], [0.64, 0.26], [0.48, 0.54], [0.76, 0.64], [0.22, 0.72]];
+        lanterns.forEach(([lx, ly]) => {
+          const lg = ctx.createRadialGradient(w*lx, h*ly, 4, w*lx, h*ly, w*0.16);
+          lg.addColorStop(0, "#fef08a"); lg.addColorStop(0.35, "rgba(250,204,21,0.55)"); lg.addColorStop(1, "rgba(250,204,21,0)");
+          ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(w*lx, h*ly, w*0.16, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(w*lx - w*0.025, h*ly - h*0.022, w*0.05, h*0.044);
+        });
+      }
+      else if (art === "jdm_drift") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#05070e"); g.addColorStop(0.55, "#111827"); g.addColorStop(1, "#02040a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Red studio backlight
+        const bg = ctx.createRadialGradient(w*0.5, h*0.54, 10, w*0.5, h*0.54, w*0.6);
+        bg.addColorStop(0, "rgba(239,68,68,0.45)"); bg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        // Widebody JDM rear silhouette
+        ctx.fillStyle = "#090b12";
+        ctx.beginPath(); ctx.moveTo(w*0.14, h*0.62); ctx.lineTo(w*0.24, h*0.48); ctx.lineTo(w*0.76, h*0.48); ctx.lineTo(w*0.86, h*0.62); ctx.lineTo(w*0.86, h*0.69); ctx.lineTo(w*0.14, h*0.69); ctx.closePath(); ctx.fill();
+        // Rear spoiler
+        ctx.fillRect(w*0.18, h*0.455, w*0.64, h*0.018);
+        // Glowing iconic quad crimson LED taillights
+        ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 22;
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = Math.max(4, w*0.022);
+        [0.24, 0.34, 0.66, 0.76].forEach(tx => {
+          ctx.beginPath(); ctx.arc(w*tx, h*0.585, w*0.036, 0, Math.PI*2); ctx.stroke();
+        });
+        ctx.shadowBlur = 0;
+        // Wet asphalt reflection
+        const ref = ctx.createLinearGradient(0, h*0.7, 0, h*0.95);
+        ref.addColorStop(0, "rgba(239,68,68,0.42)"); ref.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = ref; ctx.fillRect(w*0.16, h*0.71, w*0.25, h*0.22); ctx.fillRect(w*0.59, h*0.71, w*0.25, h*0.22);
+      }
+      else if (art === "cyber_gt") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        // Wind tunnel violet arch
+        ctx.strokeStyle = "rgba(124,58,237,0.5)"; ctx.lineWidth = 3;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath(); ctx.arc(w*0.5, h*0.58, w*(0.36 + i*0.12), Math.PI, 0); ctx.stroke();
+        }
+        // Hypercar front silhouette
+        ctx.fillStyle = "#0c0c14";
+        ctx.beginPath(); ctx.moveTo(w*0.1, h*0.64); ctx.lineTo(w*0.26, h*0.50); ctx.lineTo(w*0.74, h*0.50); ctx.lineTo(w*0.9, h*0.64); ctx.lineTo(w*0.88, h*0.71); ctx.lineTo(w*0.12, h*0.71); ctx.closePath(); ctx.fill();
+        // Razor electric violet DRL headlights
+        ctx.shadowColor = "#a855f7"; ctx.shadowBlur = 24;
+        ctx.strokeStyle = "#e9d5ff"; ctx.lineWidth = Math.max(4, w*0.02);
+        ctx.beginPath(); ctx.moveTo(w*0.16, h*0.59); ctx.lineTo(w*0.36, h*0.62); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w*0.84, h*0.59); ctx.lineTo(w*0.64, h*0.62); ctx.stroke();
+        ctx.shadowBlur = 0;
+        // Floor glow
+        const fg = ctx.createRadialGradient(w*0.5, h*0.74, 5, w*0.5, h*0.74, w*0.48);
+        fg.addColorStop(0, "rgba(124,58,237,0.5)"); fg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = fg; ctx.fillRect(0, h*0.7, w, h*0.25);
+      }
+      else if (art === "sunset_coupe") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#1e1b4b"); g.addColorStop(0.45, "#be185d"); g.addColorStop(0.65, "#f97316"); g.addColorStop(1, "#0f172a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Striped outrun sun
+        ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(w*0.5, h*0.44, w*0.24, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#be185d";
+        for (let i = 0; i < 5; i++) ctx.fillRect(w*0.24, h*(0.46 + i*0.024), w*0.52, h*0.009);
+        // Synthwave highway grid
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(0, h*0.62, w, h*0.38);
+        ctx.strokeStyle = "rgba(56,189,248,0.45)"; ctx.lineWidth = 1.5;
+        for (let i = 0; i < 7; i++) {
+          ctx.beginPath(); ctx.moveTo(w*0.5, h*0.62); ctx.lineTo(w*(i/6), h); ctx.stroke();
+        }
+        // Coupe rear silhouette
+        ctx.fillStyle = "#090a14";
+        ctx.beginPath(); ctx.moveTo(w*0.26, h*0.74); ctx.lineTo(w*0.34, h*0.65); ctx.lineTo(w*0.66, h*0.65); ctx.lineTo(w*0.74, h*0.74); ctx.lineTo(w*0.74, h*0.80); ctx.lineTo(w*0.26, h*0.80); ctx.fill();
+        ctx.fillStyle = "#f43f5e"; ctx.fillRect(w*0.3, h*0.73, w*0.4, h*0.016);
+      }
+      else if (art === "f1_night") {
+        ctx.fillStyle = "#050914"; ctx.fillRect(0, 0, w, h);
+        // Blistering diagonal speed light trails
+        for (let i = 0; i < 16; i++) {
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(14,165,233,0.65)" : "rgba(249,115,22,0.65)";
+          ctx.lineWidth = Math.max(2, (i % 4) * 2);
+          ctx.beginPath(); ctx.moveTo(0, h*(0.2 + i*0.05)); ctx.lineTo(w, h*(0.05 + i*0.05)); ctx.stroke();
+        }
+        // Formula racer top-down sleek silhouette
+        ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(w*0.5, h*0.22); ctx.lineTo(w*0.58, h*0.42); ctx.lineTo(w*0.66, h*0.66);
+        ctx.lineTo(w*0.34, h*0.66); ctx.lineTo(w*0.42, h*0.42); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Front & rear wings
+        ctx.fillStyle = "#0ea5e9"; ctx.fillRect(w*0.30, h*0.25, w*0.40, h*0.03);
+        ctx.fillStyle = "#f97316"; ctx.fillRect(w*0.32, h*0.72, w*0.36, h*0.035);
+      }
+      else if (art === "emerald_supercar") {
+        ctx.fillStyle = "#020a07"; ctx.fillRect(0, 0, w, h);
+        const eg = ctx.createRadialGradient(w*0.5, h*0.5, 10, w*0.5, h*0.5, w*0.65);
+        eg.addColorStop(0, "rgba(16,185,129,0.45)"); eg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = eg; ctx.fillRect(0, 0, w, h);
+        // Side profile supercar
+        ctx.fillStyle = "#064e3b";
+        ctx.beginPath();
+        ctx.moveTo(w*0.08, h*0.60); ctx.quadraticCurveTo(w*0.35, h*0.46, w*0.64, h*0.48);
+        ctx.lineTo(w*0.92, h*0.55); ctx.lineTo(w*0.90, h*0.64); ctx.lineTo(w*0.10, h*0.64);
+        ctx.closePath(); ctx.fill();
+        // Glowing emerald accent line & wheels
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(w*0.12, h*0.59); ctx.quadraticCurveTo(w*0.5, h*0.53, w*0.88, h*0.57); ctx.stroke();
+        [0.26, 0.74].forEach(wx => {
+          ctx.fillStyle = "#090b10"; ctx.beginPath(); ctx.arc(w*wx, h*0.64, w*0.09, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(w*wx, h*0.64, w*0.055, 0, Math.PI*2); ctx.stroke();
+        });
+      }
+      else if (art === "purple_lotus") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        const g = ctx.createRadialGradient(w*0.5, h*0.5, 8, w*0.5, h*0.5, w*0.56);
+        g.addColorStop(0, "rgba(192,132,252,0.55)"); g.addColorStop(0.5, "rgba(124,58,237,0.22)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        // Layered glowing purple lotus petals
+        ctx.save(); ctx.translate(w*0.5, h*0.5);
+        for (let ring = 0; ring < 3; ring++) {
+          const count = 8 + ring * 4;
+          const len = w * (0.38 - ring * 0.09);
+          const wid = w * (0.11 - ring * 0.02);
+          for (let i = 0; i < count; i++) {
+            ctx.save(); ctx.rotate((Math.PI * 2 * i) / count + ring * 0.3);
+            const pg = ctx.createLinearGradient(0, 0, 0, -len);
+            pg.addColorStop(0, "#4c1d95"); pg.addColorStop(0.65, "#7c3aed"); pg.addColorStop(1, "#e9d5ff");
+            ctx.fillStyle = pg;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(wid, -len*0.55, 0, -len); ctx.quadraticCurveTo(-wid, -len*0.55, 0, 0); ctx.fill();
+            ctx.restore();
+          }
+        }
+        ctx.fillStyle = "#f5d0fe"; ctx.beginPath(); ctx.arc(0, 0, w*0.045, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+      else if (art === "obsidian_waves") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 14; i++) {
+          const wg = ctx.createLinearGradient(0, h*(0.15 + i*0.05), w, h*(0.35 + i*0.05));
+          wg.addColorStop(0, "rgba(99,102,241,0.1)"); wg.addColorStop(0.5, i%2===0 ? "#818cf8" : "#ec4899"); wg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.strokeStyle = wg; ctx.lineWidth = Math.max(2, w*0.012);
+          ctx.beginPath();
+          ctx.moveTo(0, h*(0.2 + i*0.045));
+          ctx.bezierCurveTo(w*0.33, h*(0.08 + i*0.055), w*0.66, h*(0.42 + i*0.035), w, h*(0.24 + i*0.045));
+          ctx.stroke();
+        }
+      }
+      else if (art === "prism_shard") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        // Refracted laser beams
+        ctx.strokeStyle = "#06b6d4"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, h*0.42); ctx.lineTo(w*0.5, h*0.5); ctx.stroke();
+        ["#e879f9", "#8b5cf6", "#38bdf8"].forEach((c, i) => {
+          ctx.strokeStyle = c; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(w*0.5, h*0.5); ctx.lineTo(w, h*(0.44 + i*0.07)); ctx.stroke();
+        });
+        // Floating faceted crystal
+        const cg = ctx.createLinearGradient(w*0.3, h*0.25, w*0.7, h*0.75);
+        cg.addColorStop(0, "#1e1b4b"); cg.addColorStop(0.5, "#7c3aed"); cg.addColorStop(1, "#06b6d4");
+        ctx.fillStyle = cg; ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(w*0.5, h*0.22); ctx.lineTo(w*0.72, h*0.5); ctx.lineTo(w*0.5, h*0.78); ctx.lineTo(w*0.28, h*0.5); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
+      else if (art === "molten_gold") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        const gg = ctx.createRadialGradient(w*0.5, h*0.5, w*0.18, w*0.5, h*0.5, w*0.44);
+        gg.addColorStop(0, "rgba(0,0,0,0)"); gg.addColorStop(0.5, "rgba(251,191,36,0.75)"); gg.addColorStop(0.62, "#fef3c7"); gg.addColorStop(0.75, "rgba(217,119,6,0.4)"); gg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gg; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#000000"; ctx.beginPath(); ctx.arc(w*0.5, h*0.5, w*0.23, 0, Math.PI*2); ctx.fill();
+      }
+      else if (art === "neon_circuit") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        const rnd = seededRand(255);
+        for (let i = 0; i < 24; i++) {
+          const sx = rnd()*w, sy = rnd()*h;
+          ctx.strokeStyle = i % 2 === 0 ? "#10b981" : "#06b6d4";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + h*0.12); ctx.lineTo(sx + w*0.15, sy + h*0.18); ctx.stroke();
+          ctx.fillStyle = "#6ee7b7"; ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, Math.PI*2); ctx.fill();
+        }
+      }
+      else if (art === "black_hole") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 80, 266, 1);
+        // Accretion disk glow
+        const bh = ctx.createRadialGradient(w*0.5, h*0.5, w*0.12, w*0.5, h*0.5, w*0.48);
+        bh.addColorStop(0, "#000000"); bh.addColorStop(0.36, "#fef08a"); bh.addColorStop(0.5, "#f97316"); bh.addColorStop(0.72, "rgba(194,65,12,0.25)"); bh.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = bh; ctx.fillRect(0, 0, w, h);
+        // Horizontal relativistic disk
+        ctx.fillStyle = "#fed7aa";
+        ctx.beginPath(); ctx.ellipse(w*0.5, h*0.5, w*0.45, h*0.032, -0.12, 0, Math.PI*2); ctx.fill();
+        // Event horizon void
+        ctx.fillStyle = "#000000"; ctx.beginPath(); ctx.arc(w*0.5, h*0.5, w*0.16, 0, Math.PI*2); ctx.fill();
+      }
+      else if (art === "saturn_canyon") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#090617"); g.addColorStop(0.55, "#431407"); g.addColorStop(1, "#09040a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 70, 277, 0.5);
+        // Giant Ringed Planet
+        const pg = ctx.createLinearGradient(w*0.25, h*0.2, w*0.75, h*0.45);
+        pg.addColorStop(0, "#fed7aa"); pg.addColorStop(0.5, "#ea580c"); pg.addColorStop(1, "#431407");
+        ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(w*0.5, h*0.36, w*0.25, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = "rgba(254,215,170,0.75)"; ctx.lineWidth = Math.max(5, w*0.025);
+        ctx.beginPath(); ctx.ellipse(w*0.5, h*0.36, w*0.44, h*0.06, -0.25, 0, Math.PI*2); ctx.stroke();
+        // Alien basalt canyon
+        drawMountainLayer(ctx, w, h, h*0.7, h*0.18, "#1c0a0a", 278, 5);
+      }
+      else if (art === "orion_nebula") {
+        ctx.fillStyle = "#040410"; ctx.fillRect(0, 0, w, h);
+        const clouds = [
+          [0.3, 0.32, "#7c3aed"], [0.7, 0.45, "#ec4899"], [0.45, 0.65, "#06b6d4"], [0.6, 0.25, "#6366f1"]
+        ];
+        clouds.forEach(([cx, cy, c]) => {
+          const ng = ctx.createRadialGradient(w*cx, h*cy, 5, w*cx, h*cy, w*0.48);
+          ng.addColorStop(0, c); ng.addColorStop(1, "rgba(4,4,16,0)");
+          ctx.globalAlpha = 0.65; ctx.fillStyle = ng; ctx.fillRect(0, 0, w, h);
+        });
+        ctx.globalAlpha = 1;
+        drawStars(ctx, w, h, 140, 288, 1);
+      }
+      else if (art === "orbital_dawn") {
+        ctx.fillStyle = "#020617"; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 90, 299, 0.65);
+        // Earth atmospheric glow curve
+        const eg = ctx.createRadialGradient(w*0.5, h*1.28, w*0.58, w*0.5, h*1.28, w*0.86);
+        eg.addColorStop(0, "#020617"); eg.addColorStop(0.74, "#0284c7"); eg.addColorStop(0.82, "#7dd3fc"); eg.addColorStop(1, "rgba(2,6,23,0)");
+        ctx.fillStyle = eg; ctx.fillRect(0, h*0.4, w, h*0.6);
+        // Orbital ring station
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = Math.max(3, w*0.014);
+        ctx.beginPath(); ctx.ellipse(w*0.5, h*0.38, w*0.24, h*0.08, 0.25, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w*0.5, h*0.26); ctx.lineTo(w*0.5, h*0.50); ctx.stroke();
+      }
+      else if (art === "solar_eclipse") {
+        ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 70, 300, 1);
+        const cg = ctx.createRadialGradient(w*0.5, h*0.46, w*0.18, w*0.5, h*0.46, w*0.44);
+        cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.42, "#38bdf8"); cg.addColorStop(0.65, "rgba(99,102,241,0.3)"); cg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = cg; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#000000"; ctx.beginPath(); ctx.arc(w*0.5, h*0.46, w*0.21, 0, Math.PI*2); ctx.fill();
+        // Diamond ring flare
+        const fl = ctx.createRadialGradient(w*0.65, h*0.36, 2, w*0.65, h*0.36, w*0.15);
+        fl.addColorStop(0, "#ffffff"); fl.addColorStop(0.35, "rgba(186,230,253,0.75)"); fl.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = fl; ctx.beginPath(); ctx.arc(w*0.65, h*0.36, w*0.15, 0, Math.PI*2); ctx.fill();
+      }
+      else {
+        // Custom AI-generated procedural wallpaper
+        const p = wp.palette;
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, p[0]); g.addColorStop(0.45, p[1]); g.addColorStop(0.85, p[2]); g.addColorStop(1, p[3]);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        drawStars(ctx, w, h, 70, wp.id * 17, 0.7);
+        for (let i = 0; i < 4; i++) {
+          const og = ctx.createRadialGradient(w*(0.2+i*0.2), h*(0.25+i*0.15), 5, w*(0.2+i*0.2), h*(0.25+i*0.15), w*0.35);
+          og.addColorStop(0, p[i % p.length]); og.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.globalAlpha = 0.55; ctx.fillStyle = og; ctx.fillRect(0, 0, w, h);
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+    }
+
+    function getWallpaperThumb(wp) {
+      if (thumbCache.has(wp.id)) return thumbCache.get(wp.id);
+      const c = document.createElement('canvas');
+      c.width = 240; c.height = 420;
+      renderWallpaperArtwork(c.getContext('2d'), c.width, c.height, wp);
+      const url = c.toDataURL('image/jpeg', 0.88);
+      thumbCache.set(wp.id, url);
+      return url;
+    }
+
+    function getFilterString(tune) {
+      return `brightness(${tune.bright}%) contrast(${tune.contrast}%) saturate(${tune.sat}%) hue-rotate(${tune.hue}deg)`;
+    }
+
+    // =========================================================================
+    // 4. TOAST & CLOCK HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const str = `${hh}:${mm}`;
+      document.getElementById('statusClock').textContent = str;
+      document.getElementById('osClockBig').textContent = str;
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      document.getElementById('osDateText').textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+    }
+
+    // =========================================================================
+    // 5. AUTHENTICATION FLOW
+    // =========================================================================
+    function updateAuthUI() {
+      const isSignedIn = !!state.user;
+      document.getElementById('authScreen').classList.toggle('hidden', isSignedIn);
+      document.getElementById('mainApp').classList.toggle('hidden', !isSignedIn);
+      const topBadge = document.getElementById('topUserBadge');
+      if (isSignedIn) {
+        topBadge.classList.remove('hidden');
+        topBadge.classList.add('flex');
+        document.getElementById('topUserName').textContent = state.user.name;
+        document.getElementById('profileName').textContent = state.user.name;
+        document.getElementById('profileEmail').textContent = state.user.email;
+        document.getElementById('profileAvatar').textContent = state.user.name.slice(0, 2).toUpperCase();
+        renderAll();
+      } else {
+        topBadge.classList.add('hidden');
+        topBadge.classList.remove('flex');
+      }
+    }
+
+    function loginUser(name, email) {
+      state.user = { name, email };
+      try { localStorage.setItem('dxd_user', JSON.stringify(state.user)); } catch (e) {}
+      updateAuthUI();
+      showToast(`Welcome to Wallpaper DXD, ${name}!`);
+    }
+
+    function logoutUser() {
+      state.user = null;
+      try { localStorage.removeItem('dxd_user'); } catch (e) {}
+      closeDetailModal();
+      closeLiveOS();
+      updateAuthUI();
+      showToast('Signed out cleanly');
+    }
+
+    // =========================================================================
+    // 6. EXPLORE, FAVORITES, BOARDS & STATS RENDERING
+    // =========================================================================
+    function getFilteredWallpapers() {
+      let list = WALLPAPERS.slice();
+      if (state.category !== 'All') list = list.filter(w => w.category === state.category);
+      if (state.orient !== 'all') list = list.filter(w => w.orient === state.orient);
+      if (state.colorFilter) list = list.filter(w => w.colorTag === state.colorFilter);
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        list = list.filter(w =>
+          w.title.toLowerCase().includes(q) ||
+          w.category.toLowerCase().includes(q) ||
+          w.desc.toLowerCase().includes(q) ||
+          w.creator.toLowerCase().includes(q) ||
+          w.palette.some(hex => hex.toLowerCase().includes(q))
+        );
+      }
+      if (state.sort === 'likes') list.sort((a, b) => b.likes - a.likes);
+      else if (state.sort === 'newest') list.sort((a, b) => b.id - a.id);
+      else if (state.sort === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
+      else list.sort((a, b) => (b.likes + (b.id % 5) * 180) - (a.likes + (a.id % 5) * 180));
+      return list;
+    }
+
+    function createWallpaperCardHTML(wp) {
+      const isFav = state.favorites.includes(wp.id);
+      const thumb = getWallpaperThumb(wp);
+      return `
+        <div class="wallpaper-card group relative rounded-2xl overflow-hidden bg-[#14182b] border border-slate-800/90 cursor-pointer" data-open-wp="${wp.id}">
+          <div class="aspect-[9/15] w-full overflow-hidden bg-black relative">
+            <img src="${thumb}" alt="${wp.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#090c18] via-transparent to-black/30"></div>
+            <span class="absolute top-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-md bg-black/65 text-violet-200 border border-white/15 backdrop-blur-sm">${wp.badge}</span>
+            <button type="button" data-fav-wp="${wp.id}" class="absolute top-2 right-2 w-8 h-8 rounded-xl ${isFav ? 'bg-rose-500/25 border-rose-500/60 text-rose-400' : 'bg-black/55 border-white/15 text-white/80'} border backdrop-blur-sm flex items-center justify-center transition-all hover:scale-110">
+              <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-rose-500 text-rose-400' : ''}"></i>
+            </button>
+            <div class="absolute bottom-2.5 inset-x-2.5">
+              <div class="text-xs font-bold text-white truncate">${wp.title}</div>
+              <div class="flex items-center justify-between text-[10px] text-slate-300 mt-0.5">
+                <span class="truncate">${wp.category}</span>
+                <span class="flex items-center gap-0.5 shrink-0"><i data-lucide="heart" class="w-2.5 h-2.5 text-rose-400"></i>${(wp.likes/1000).toFixed(1)}k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSpotlight() {
+      const wp = WALLPAPERS.find(w => w.id === state.spotlightId) || WALLPAPERS[0];
+      const canvas = document.getElementById('spotlightCanvas');
+      canvas.width = 640; canvas.height = 360;
+      renderWallpaperArtwork(canvas.getContext('2d'), canvas.width, canvas.height, wp);
+      document.getElementById('spotlightTitle').textContent = wp.title;
+      document.getElementById('spotlightDesc').textContent = wp.desc;
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `<button type="button" data-cat="${cat}" class="cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${active ? 'btn-violet text-white' : 'bg-[#14182b] hover:bg-[#1b213a] border border-slate-800 text-slate-300'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function renderExploreGrid() {
+      const list = getFilteredWallpapers();
+      const grid = document.getElementById('wallpaperGrid');
+      const colsClass = state.viewMode === 'desktop' ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5' : 'grid grid-cols-2 gap-3';
+      grid.className = colsClass;
+      document.getElementById('wallpaperCountPill').textContent = `${list.length} Wallpaper${list.length === 1 ? '' : 's'}`;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center space-y-2"><p class="text-sm font-bold text-white">No wallpapers match your filters</p><p class="text-xs text-slate-400">Try clearing the search or picking another category.</p></div>`;
+      } else {
+        grid.innerHTML = list.map(createWallpaperCardHTML).join('');
+      }
+    }
+
+    function renderFavorites() {
+      const favList = WALLPAPERS.filter(w => state.favorites.includes(w.id));
+      const grid = document.getElementById('favoritesGrid');
+      const empty = document.getElementById('favoritesEmpty');
+      document.getElementById('favCountLabel').textContent = `${favList.length} Saved`;
+      const badge = document.getElementById('badgeFav');
+      badge.textContent = favList.length;
+      badge.classList.toggle('hidden', favList.length === 0);
+
+      grid.className = state.viewMode === 'desktop' ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5' : 'grid grid-cols-2 gap-3';
+      if (favList.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = favList.map(createWallpaperCardHTML).join('');
+      }
+    }
+
+    function renderBoards() {
+      const container = document.getElementById('boardsList');
+      document.getElementById('badgeBoards').textContent = state.boards.length;
+      container.innerHTML = state.boards.map(board => {
+        const items = board.items.map(id => WALLPAPERS.find(w => w.id === id)).filter(Boolean);
+        const thumbs = items.slice(0, 4).map(wp => `
+          <img src="${getWallpaperThumb(wp)}" alt="${wp.title}" data-open-wp="${wp.id}" class="w-full h-24 object-cover rounded-xl cursor-pointer hover:opacity-90 border border-slate-700/60" />
+        `).join('');
+        return `
+          <div class="glass-card rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-white">${board.name}</h3>
+                <p class="text-[11px] text-slate-400">${items.length} wallpaper${items.length === 1 ? '' : 's'}</p>
+              </div>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30">Collection</span>
+            </div>
+            ${items.length > 0
+              ? `<div class="grid grid-cols-4 gap-2">${thumbs}</div>`
+              : `<p class="text-xs text-slate-500 italic py-2">No wallpapers in this board yet. Open any wallpaper and tap Board to save it here.</p>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStats() {
+      document.getElementById('statTotalWp').textContent = WALLPAPERS.length;
+      document.getElementById('statFavs').textContent = state.favorites.length;
+      document.getElementById('statDownloads').textContent = state.downloadsCount;
+    }
+
+    function renderAll() {
+      renderSpotlight();
+      renderCategories();
+      renderExploreGrid();
+      renderFavorites();
+      renderBoards();
+      renderStats();
+      lucide.createIcons();
+    }
+
+    function switchTab(tabName) {
+      playClickSound();
+      state.activeTab = tabName;
+      ['explore', 'favorites', 'chat', 'boards', 'apk'].forEach(t => {
+        document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === tabName;
+        if (btn.dataset.nav === 'chat') return;
+        btn.classList.toggle('text-violet-400', isActive && btn.dataset.nav !== 'apk');
+        btn.classList.toggle('text-slate-400', !isActive && btn.dataset.nav !== 'apk');
+      });
+      document.getElementById('scrollContainer').scrollTop = 0;
+      if (tabName === 'chat' && state.chatHistory.length === 0) initChatWelcome();
+      lucide.createIcons();
+    }
+
+    function toggleFavorite(wpId) {
+      playClickSound();
+      const idx = state.favorites.indexOf(wpId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('Removed from Favorites');
+      } else {
+        state.favorites.push(wpId);
+        showToast('Added to Favorites');
+      }
+      renderExploreGrid();
+      renderFavorites();
+      renderStats();
+      if (state.selectedWpId === wpId) updateDetailFavButton();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. WALLPAPER DETAIL MODAL, COLOR GRADING, SPLIT COMPARE & DOWNLOAD
+    // =========================================================================
+    function openDetailModal(wpId) {
+      playClickSound();
+      const wp = WALLPAPERS.find(w => w.id === wpId);
+      if (!wp) return;
+      state.selectedWpId = wpId;
+      state.activePreset = 'original';
+      state.tune = { ...PRESETS.original };
+      state.splitCompare = false;
+
+      document.getElementById('detailTitle').textContent = wp.title;
+      document.getElementById('detailBadge').textContent = wp.badge;
+      document.getElementById('detailMeta').textContent = `Created by ${wp.creator} • Mastered in ${wp.res}`;
+      document.getElementById('detailDesc').textContent = wp.desc;
+
+      // Render Palette Swatches
+      document.getElementById('detailPalette').innerHTML = wp.palette.map(hex => `
+        <button type="button" data-copy-hex="${hex}" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111526] hover:bg-[#1a2138] border border-slate-700/80 text-xs font-mono text-slate-200 transition-colors">
+          <span class="w-3.5 h-3.5 rounded-full border border-white/25" style="background:${hex}"></span>
+          <span>${hex}</span>
+        </button>
+      `).join('');
+
+      // Reset Preset Buttons & Sliders
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'original'));
+      syncSlidersToTune();
+      updateSplitUI();
+      updateDetailFavButton();
+
+      // Render Original & Graded Canvases
+      const cOrig = document.getElementById('detailCanvasOriginal');
+      renderWallpaperArtwork(cOrig.getContext('2d'), cOrig.width, cOrig.height, wp);
+      renderDetailGraded();
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function updateDetailFavButton() {
+      const btn = document.getElementById('btnDetailFav');
+      const isFav = state.favorites.includes(state.selectedWpId);
+      btn.className = `w-10 h-10 rounded-xl border flex items-center justify-center transition-all ${isFav ? 'bg-rose-500/20 border-rose-500/60 text-rose-400' : 'bg-[#161b2e] border-slate-700/80 text-slate-300'}`;
+      btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-400' : ''}"></i>`;
+      lucide.createIcons();
+    }
+
+    function renderDetailGraded() {
+      const wp = WALLPAPERS.find(w => w.id === state.selectedWpId);
+      if (!wp) return;
+      const c = document.getElementById('detailCanvasGraded');
+      const ctx = c.getContext('2d');
+      ctx.save();
+      ctx.filter = getFilterString(state.tune);
+      renderWallpaperArtwork(ctx, c.width, c.height, wp);
+      ctx.restore();
+    }
+
+    function syncSlidersToTune() {
+      document.getElementById('sliderBright').value = state.tune.bright;
+      document.getElementById('sliderContrast').value = state.tune.contrast;
+      document.getElementById('sliderSat').value = state.tune.sat;
+      document.getElementById('sliderHue').value = state.tune.hue;
+      document.getElementById('valBright').textContent = state.tune.bright + '%';
+      document.getElementById('valContrast').textContent = state.tune.contrast + '%';
+      document.getElementById('valSat').textContent = state.tune.sat + '%';
+      document.getElementById('valHue').textContent = state.tune.hue + '°';
+    }
+
+    function updateSplitUI() {
+      const on = state.splitCompare;
+      document.getElementById('splitBtnLabel').textContent = `Split Compare: ${on ? 'ON' : 'OFF'}`;
+      document.getElementById('splitOverlay').classList.toggle('hidden', !on);
+      document.getElementById('splitHandle').classList.toggle('hidden', !on);
+      document.getElementById('splitRange').classList.toggle('hidden', !on);
+      document.getElementById('splitLabels').classList.toggle('hidden', !on);
+    }
+
+    function downloadWallpaperPNG(wpId) {
+      const wp = WALLPAPERS.find(w => w.id === wpId);
+      if (!wp) return;
+      playClickSound();
+      const c = document.createElement('canvas');
+      c.width = 1080; c.height = 2340;
+      const ctx = c.getContext('2d');
+      ctx.filter = (wpId === state.selectedWpId) ? getFilterString(state.tune) : 'none';
+      renderWallpaperArtwork(ctx, c.width, c.height, wp);
+
+      const dataUrl = c.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `WallpaperDXD_${wp.title.replace(/\s+/g, '_')}_4K.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      state.downloadsCount += 1;
+      renderStats();
+      showToast(`Downloaded ${wp.title} (1080×2340 PNG)`);
+    }
+
+    // =========================================================================
+    // 8. LIVE PHONE OS PREVIEW
+    // =========================================================================
+    function openLiveOS(wpId) {
+      playClickSound();
+      const wp = WALLPAPERS.find(w => w.id === (wpId || state.selectedWpId));
+      if (!wp) return;
+      state.selectedWpId = wp.id;
+      const c = document.getElementById('liveOsCanvas');
+      const ctx = c.getContext('2d');
+      ctx.save();
+      ctx.filter = getFilterString(state.tune);
+      renderWallpaperArtwork(ctx, c.width, c.height, wp);
+      ctx.restore();
+      updateClocks();
+      document.getElementById('liveOsModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLiveOS() {
+      document.getElementById('liveOsModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. WORKING AI CHATBOT ENGINE
+    // =========================================================================
+    function initChatWelcome() {
+      addChatMessage('bot', "Hey! I'm your Wallpaper DXD AI Assistant. Tell me a mood, color, or category (like anime, cars, animals, nature, or AMOLED) and I'll pick matching wallpapers—or ask me to generate a brand-new custom wallpaper!", [21, 11, 16]);
+    }
+
+    function addChatMessage(sender, text, wpIds = []) {
+      state.chatHistory.push({ sender, text, wpIds });
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = state.chatHistory.map(m => {
+        if (m.sender === 'user') {
+          return `<div class="flex justify-end"><div class="max-w-[82%] bg-[#6344f5] text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl rounded-br-sm">${m.text}</div></div>`;
+        }
+        const cards = (m.wpIds || []).map(id => WALLPAPERS.find(w => w.id === id)).filter(Boolean).map(wp => `
+          <button type="button" data-open-wp="${wp.id}" class="flex items-center gap-2.5 p-2 rounded-xl bg-[#0c0f1d] hover:bg-[#192038] border border-slate-700/80 text-left transition-all w-full">
+            <img src="${getWallpaperThumb(wp)}" alt="${wp.title}" class="w-10 h-14 object-cover rounded-lg shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-white truncate">${wp.title}</div>
+              <div class="text-[10px] text-slate-400 truncate">${wp.category} • ${wp.badge}</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-violet-400 shrink-0"></i>
+          </button>
+        `).join('');
+        return `
+          <div class="flex justify-start">
+            <div class="max-w-[90%] bg-[#14182b] border border-slate-800 text-slate-200 text-xs sm:text-sm px-3.5 py-3 rounded-2xl rounded-bl-sm space-y-2.5">
+              <p class="leading-relaxed">${m.text}</p>
+              ${cards ? `<div class="space-y-1.5 pt-1">${cards}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+      const sc = document.getElementById('scrollContainer');
+      sc.scrollTop = sc.scrollHeight;
+    }
+
+    function handleChatQuery(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      playClickSound();
+      addChatMessage('user', text);
+      const q = text.toLowerCase();
+
+      // 1. Custom wallpaper generation command
+      if (/(create|generate|make|design)\b/.test(q)) {
+        const palettes = {
+          sunset: ["#1e1b4b", "#ec4899", "#f97316", "#fbbf24", "#0f172a"],
+          cyber:  ["#050510", "#7c3aed", "#06b6d4", "#ec4899", "#000000"],
+          ocean:  ["#020617", "#0284c7", "#06b6d4", "#34d399", "#0f172a"],
+          forest: ["#022c22", "#059669", "#34d399", "#a7f3d0", "#052e16"],
+          gold:   ["#000000", "#b45309", "#fbbf24", "#fef08a", "#1c1917"]
+        };
+        let key = 'cyber';
+        if (q.includes('sunset') || q.includes('warm') || q.includes('orange')) key = 'sunset';
+        else if (q.includes('ocean') || q.includes('blue') || q.includes('water')) key = 'ocean';
+        else if (q.includes('forest') || q.includes('green') || q.includes('emerald')) key = 'forest';
+        else if (q.includes('gold') || q.includes('luxury')) key = 'gold';
+
+        const cleanTitle = text.replace(/^(create|generate|make|design)\s+(a|an|me)?\s*/i, '').replace(/wallpaper/i, '').trim() || 'Custom Neon Horizon';
+        const titleCap = cleanTitle.split(' ').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ').slice(0, 26);
+        const newWp = {
+          id: state.nextCustomId++,
+          title: titleCap,
+          category: "AMOLED",
+          badge: "4K UHD",
+          creator: "DXD Studio",
+          res: "1080 x 2340 (FHD+)",
+          orient: "mobile",
+          likes: 100,
+          colorTag: key === 'forest' ? 'green' : key === 'ocean' ? 'blue' : key === 'gold' ? 'gold' : 'purple',
+          palette: palettes[key],
+          desc: `Custom generated wallpaper crafted from your prompt: "${text}".`,
+          art: "custom_" + state.nextCustomId
+        };
+        WALLPAPERS.unshift(newWp);
+        renderExploreGrid();
+        renderStats();
+        addChatMessage('bot', `Done! I've generated "${newWp.title}" and added it to your Explore feed. Tap below to preview, color-grade, or download it in 4K:`, [newWp.id]);
+        return;
+      }
+
+      // 2. Random / Surprise
+      if (/(random|surprise|pick one|anything)/.test(q)) {
+        const pick = WALLPAPERS[Math.floor(Math.random() * WALLPAPERS.length)];
+        addChatMessage('bot', `Here's a fresh pick for your lock screen — ${pick.title} (${pick.category}, ${pick.badge}):`, [pick.id]);
+        return;
+      }
+
+      // 3. APK / Android Studio help
+      if (/(apk|android|install|export|studio)/.test(q)) {
+        addChatMessage('bot', "You can build the native Android APK using the included WallpaperDXD_AndroidStudio.zip project: unzip it, open in Android Studio, and select Build → Build APK(s). Tap the Get APK tab at the bottom right for the full steps.");
+        return;
+      }
+
+      // 4. Category & Keyword Search
+      let matches = WALLPAPERS.filter(w => {
+        const hay = `${w.title} ${w.category} ${w.desc} ${w.badge} ${w.colorTag}`.toLowerCase();
+        if (q.includes('car') || q.includes('jdm') || q.includes('f1') || q.includes('supercar')) return w.category === 'Cars';
+        if (q.includes('anime') || q.includes('samurai') || q.includes('tokyo') || q.includes('shrine')) return w.category === 'Anime';
+        if (q.includes('animal') || q.includes('wolf') || q.includes('tiger') || q.includes('owl') || q.includes('koi') || q.includes('jelly')) return w.category === 'Animals';
+        if (q.includes('nature') || q.includes('mountain') || q.includes('waterfall') || q.includes('aurora') || q.includes('desert')) return w.category === 'Nature';
+        if (q.includes('amoled') || q.includes('oled') || q.includes('dark') || q.includes('battery') || q.includes('black')) return w.category === 'AMOLED' || w.badge === 'AMOLED';
+        if (q.includes('space') || q.includes('planet') || q.includes('nebula') || q.includes('eclipse') || q.includes('sci')) return w.category === 'Space';
+        if (q.includes('purple') || q.includes('violet')) return w.colorTag === 'purple';
+        if (q.includes('blue') || q.includes('cyan')) return w.colorTag === 'blue';
+        if (q.includes('green') || q.includes('emerald')) return w.colorTag === 'green';
+        if (q.includes('red') || q.includes('crimson')) return w.colorTag === 'red';
+        if (q.includes('gold') || q.includes('yellow')) return w.colorTag === 'gold';
+        return q.split(/\s+/).some(tok => tok.length > 2 && hay.includes(tok));
+      });
+
+      if (matches.length > 0) {
+        const top = matches.slice(0, 3);
+        addChatMessage('bot', `I found ${matches.length} great match${matches.length === 1 ? '' : 'es'} in Wallpaper DXD. Tap any card to open Live Phone OS or Color Grading:`, top.map(w => w.id));
+      } else {
+        addChatMessage('bot', "I couldn't find an exact match for that phrase, so here are 3 top-rated wallpapers—or try typing 'create a custom neon sunset wallpaper' to generate one!", [26, 13, 21]);
+      }
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const wrapper = document.getElementById('shellWrapper');
+      const frame = document.getElementById('appFrame');
+      const statusBar = document.getElementById('androidStatusBar');
+      const btnM = document.getElementById('btnModeMobile');
+      const btnD = document.getElementById('btnModeDesktop');
+
+      if (mode === 'mobile') {
+        wrapper.className = 'mode-mobile-wrapper';
+        frame.className = 'phone-bezel';
+        statusBar.classList.remove('hidden');
+        btnM.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-[#6344f5] text-white shadow';
+        btnD.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      } else {
+        wrapper.className = 'mode-desktop-wrapper';
+        frame.className = 'flex-1 flex flex-col relative bg-[#0c0f1d]';
+        statusBar.classList.add('hidden');
+        btnD.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-[#6344f5] text-white shadow';
+        btnM.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      }
+      if (state.user) {
+        renderExploreGrid();
+        renderFavorites();
+        lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateClocks();
+      setInterval(updateClocks, 30000);
+
+      // Mode Toggle
+      document.getElementById('btnModeMobile').addEventListener('click', () => setViewMode('mobile'));
+      document.getElementById('btnModeDesktop').addEventListener('click', () => setViewMode('desktop'));
+
+      // Auth Tabs
+      document.getElementById('tabSignIn').addEventListener('click', () => {
+        state.authMode = 'signin';
+        document.getElementById('tabSignIn').className = 'py-2 rounded-lg text-xs font-semibold bg-[#6344f5] text-white transition-all';
+        document.getElementById('tabSignUp').className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
+        document.getElementById('fieldNameWrap').classList.add('hidden');
+        document.getElementById('authSubmitLabel').textContent = 'Sign In to Wallpaper DXD';
+      });
+      document.getElementById('tabSignUp').addEventListener('click', () => {
+        state.authMode = 'signup';
+        document.getElementById('tabSignUp').className = 'py-2 rounded-lg text-xs font-semibold bg-[#6344f5] text-white transition-all';
+        document.getElementById('tabSignIn').className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all';
+        document.getElementById('fieldNameWrap').classList.remove('hidden');
+        document.getElementById('authSubmitLabel').textContent = 'Create DXD Account';
+      });
+
+      document.getElementById('btnTogglePass').addEventListener('click', () => {
+        const inp = document.getElementById('authPassword');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('authForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('authEmail').value.trim();
+        const pass = document.getElementById('authPassword').value.trim();
+        const name = document.getElementById('authName').value.trim();
+        const err = document.getElementById('authError');
+        if (!email || !email.includes('@')) {
+          err.textContent = 'Please enter a valid email address.';
+          err.classList.remove('hidden'); return;
+        }
+        if (pass.length < 4) {
+          err.textContent = 'Password must be at least 4 characters.';
+          err.classList.remove('hidden'); return;
+        }
+        err.classList.add('hidden');
+        const displayName = (state.authMode === 'signup' && name) ? name : email.split('@')[0];
+        loginUser(displayName.charAt(0).toUpperCase() + displayName.slice(1), email);
+      });
+
+      document.getElementById('btnDemoLogin').addEventListener('click', () => {
+        loginUser('Presenter', 'guest@wallpaperdxd.app');
+      });
+
+      document.getElementById('btnTopLogout').addEventListener('click', logoutUser);
+      document.getElementById('btnProfileLogout').addEventListener('click', logoutUser);
+
+      // Header Actions
+      document.getElementById('btnShuffle').addEventListener('click', () => {
+        const pick = WALLPAPERS[Math.floor(Math.random() * WALLPAPERS.length)];
+        openDetailModal(pick.id);
+      });
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        const icon = document.getElementById('soundIcon');
+        icon.setAttribute('data-lucide', state.soundOn ? 'volume-2' : 'volume-x');
+        lucide.createIcons();
+        showToast(state.soundOn ? 'UI Sound On' : 'UI Sound Muted');
+      });
+      document.getElementById('btnHeaderApk').addEventListener('click', () => switchTab('apk'));
+
+      // Spotlight Actions
+      document.getElementById('btnSpotlightMockup').addEventListener('click', () => openLiveOS(state.spotlightId));
+      document.getElementById('btnSpotlightAI').addEventListener('click', () => switchTab('chat'));
+      document.getElementById('btnSpotlightDownload').addEventListener('click', () => downloadWallpaperPNG(state.spotlightId));
+
+      // Search
+      const searchInput = document.getElementById('searchInput');
+      const clearSearch = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        clearSearch.classList.toggle('hidden', !state.search);
+        renderExploreGrid();
+        lucide.createIcons();
+      });
+      clearSearch.addEventListener('click', () => {
+        searchInput.value = ''; state.search = '';
+        clearSearch.classList.add('hidden');
+        renderExploreGrid();
+        lucide.createIcons();
+      });
+
+      // Orientation Filter
+      document.querySelectorAll('.orient-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          state.orient = btn.dataset.orient;
+          document.querySelectorAll('.orient-btn').forEach(b => {
+            const act = b.dataset.orient === state.orient;
+            b.className = `orient-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 ${act ? 'bg-[#6344f5] text-white' : 'text-slate-400 hover:text-white'}`;
+          });
+          renderExploreGrid();
+          lucide.createIcons();
+        });
+      });
+
+      // Sort
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderExploreGrid();
+        lucide.createIcons();
+      });
+
+      // Color Filter
+      document.getElementById('btnColorFilterToggle').addEventListener('click', () => {
+        document.getElementById('colorFilterPanel').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.color-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          playClickSound();
+          state.colorFilter = chip.dataset.color;
+          document.querySelectorAll('.color-chip').forEach(c => {
+            const act = c.dataset.color === state.colorFilter;
+            c.classList.toggle('border-violet-500', act);
+            c.classList.toggle('bg-violet-600/30', act);
+          });
+          renderExploreGrid();
+          lucide.createIcons();
+        });
+      });
+
+      // Bottom Nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+      });
+      document.getElementById('btnFavExplore').addEventListener('click', () => switchTab('explore'));
+
+      // Delegated Clicks (Category, Wallpaper Cards, Favorite Hearts, Palette Copy)
+      document.addEventListener('click', (e) => {
+        const catBtn = e.target.closest('[data-cat]');
+        if (catBtn) {
+          playClickSound();
+          state.category = catBtn.dataset.cat;
+          renderCategories();
+          renderExploreGrid();
+          lucide.createIcons();
+          return;
+        }
+        const favBtn = e.target.closest('[data-fav-wp]');
+        if (favBtn) {
+          e.stopPropagation();
+          toggleFavorite(Number(favBtn.dataset.favWp));
+          return;
+        }
+        const openBtn = e.target.closest('[data-open-wp]');
+        if (openBtn) {
+          openDetailModal(Number(openBtn.dataset.openWp));
+          return;
+        }
+        const hexBtn = e.target.closest('[data-copy-hex]');
+        if (hexBtn) {
+          const hex = hexBtn.dataset.copyHex;
+          try {
+            if (navigator.clipboard) navigator.clipboard.writeText(hex);
+            else {
+              const ta = document.createElement('textarea');
+              ta.value = hex; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+            }
+          } catch (err) {}
+          showToast(`Copied color ${hex}`);
+        }
+      });
+
+      // Detail Modal Controls
+      document.getElementById('btnCloseDetail').addEventListener('click', closeDetailModal);
+      document.getElementById('btnDetailFav').addEventListener('click', () => toggleFavorite(state.selectedWpId));
+      document.getElementById('btnDetailDownload').addEventListener('click', () => downloadWallpaperPNG(state.selectedWpId));
+      document.getElementById('btnOpenLiveOS').addEventListener('click', () => openLiveOS(state.selectedWpId));
+
+      document.getElementById('btnSplitToggle').addEventListener('click', () => {
+        playClickSound();
+        state.splitCompare = !state.splitCompare;
+        updateSplitUI();
+        if (state.splitCompare && state.activePreset === 'original') {
+          showToast('Pick a preset below to compare against Original');
+        }
+      });
+
+      document.getElementById('splitRange').addEventListener('input', (e) => {
+        const pct = e.target.value + '%';
+        document.getElementById('splitOverlay').style.width = pct;
+        document.getElementById('splitHandle').style.left = pct;
+      });
+
+      document.getElementById('btnFineTuneToggle').addEventListener('click', () => {
+        document.getElementById('fineTunePanel').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playClickSound();
+          const key = btn.dataset.preset;
+          state.activePreset = key;
+          state.tune = { ...PRESETS[key] };
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+          syncSlidersToTune();
+          renderDetailGraded();
+        });
+      });
+
+      ['sliderBright', 'sliderContrast', 'sliderSat', 'sliderHue'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          state.tune = {
+            bright: Number(document.getElementById('sliderBright').value),
+            contrast: Number(document.getElementById('sliderContrast').value),
+            sat: Number(document.getElementById('sliderSat').value),
+            hue: Number(document.getElementById('sliderHue').value)
+          };
+          syncSlidersToTune();
+          renderDetailGraded();
+        });
+      });
+
+      document.getElementById('btnResetTune').addEventListener('click', () => {
+        state.activePreset = 'original';
+        state.tune = { ...PRESETS.original };
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'original'));
+        syncSlidersToTune();
+        renderDetailGraded();
+      });
+
+      // Live Phone OS Controls
+      document.getElementById('btnCloseLiveOS').addEventListener('click', closeLiveOS);
+      document.getElementById('btnOsLock').addEventListener('click', () => {
+        document.getElementById('osLockView').classList.remove('hidden');
+        document.getElementById('osHomeView').classList.add('hidden');
+        document.getElementById('btnOsLock').className = 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-violet-600 text-white';
+        document.getElementById('btnOsHome').className = 'px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300';
+      });
+      document.getElementById('btnOsHome').addEventListener('click', () => {
+        document.getElementById('osHomeView').classList.remove('hidden');
+        document.getElementById('osLockView').classList.add('hidden');
+        document.getElementById('btnOsHome').className = 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-violet-600 text-white';
+        document.getElementById('btnOsLock').className = 'px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300';
+      });
+      document.getElementById('btnApplyWallpaper').addEventListener('click', () => {
+        playClickSound();
+        const wp = WALLPAPERS.find(w => w.id === state.selectedWpId);
+        // Native Android Bridge when running inside the Android Studio APK WebView
+        if (window.AndroidDXD && typeof window.AndroidDXD.setWallpaper === 'function') {
+          const dataUrl = document.getElementById('liveOsCanvas').toDataURL('image/png');
+          window.AndroidDXD.setWallpaper(dataUrl);
+        }
+        showToast(`Applied "${wp ? wp.title : 'Wallpaper'}" to Android Home & Lock Screen!`);
+        setTimeout(closeLiveOS, 900);
+      });
+
+      // Boards Creation & Picker
+      document.getElementById('btnNewBoardToggle').addEventListener('click', () => {
+        document.getElementById('newBoardForm').classList.toggle('hidden');
+        document.getElementById('newBoardInput').focus();
+      });
+      document.getElementById('newBoardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('newBoardInput').value.trim();
+        if (!name) return;
+        state.boards.unshift({ id: 'b' + Date.now(), name, items: [] });
+        document.getElementById('newBoardInput').value = '';
+        document.getElementById('newBoardForm').classList.add('hidden');
+        renderBoards();
+        lucide.createIcons();
+        showToast(`Created board "${name}"`);
+      });
+
+      document.getElementById('btnDetailBoard').addEventListener('click', () => {
+        const list = document.getElementById('boardPickerList');
+        list.innerHTML = state.boards.map(b => {
+          const has = b.items.includes(state.selectedWpId);
+          return `
+            <button type="button" data-pick-board="${b.id}" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0d1120] hover:bg-[#192038] border ${has ? 'border-emerald-500/60' : 'border-slate-800'} text-xs font-semibold text-white">
+              <span>${b.name} (${b.items.length})</span>
+              <span class="${has ? 'text-emerald-400' : 'text-violet-400'}">${has ? 'Saved ✓' : '+ Add'}</span>
+            </button>
+          `;
+        }).join('');
+        document.getElementById('boardPickerModal').classList.remove('hidden');
+      });
+
+      document.getElementById('boardPickerList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick-board]');
+        if (!btn) return;
+        const board = state.boards.find(b => b.id === btn.dataset.pickBoard);
+        if (!board) return;
+        const idx = board.items.indexOf(state.selectedWpId);
+        if (idx >= 0) { board.items.splice(idx, 1); showToast(`Removed from ${board.name}`); }
+        else { board.items.push(state.selectedWpId); showToast(`Saved to ${board.name}`); }
+        renderBoards();
+        document.getElementById('boardPickerModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnCloseBoardPicker').addEventListener('click', () => {
+        document.getElementById('boardPickerModal').classList.add('hidden');
+      });
+
+      // AI Chat Form & Quick Prompts
+      document.getElementById('chatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chatInput');
+        handleChatQuery(inp.value);
+        inp.value = '';
+      });
+      document.querySelectorAll('.chat-prompt-chip').forEach(chip => {
+        chip.addEventListener('click', () => handleChatQuery(chip.dataset.prompt));
+      });
+      document.getElementById('btnClearChat').addEventListener('click', () => {
+        state.chatHistory = [];
+        initChatWelcome();
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
